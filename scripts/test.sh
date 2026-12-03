@@ -14,8 +14,8 @@ echo "Checking imports..."
 python3 << 'PYEOF'
 import sys
 print(f"  Python: {sys.version.split()[0]}")
-import PyQt5  # noqa: F401
-print("  ✓ PyQt5")
+import PyQt6  # noqa: F401
+print("  ✓ PyQt6")
 import yt_dlp  # noqa: F401
 print("  ✓ yt-dlp")
 PYEOF

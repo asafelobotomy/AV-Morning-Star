@@ -1,8 +1,8 @@
 """Mixin methods for MediaDownloaderApp."""
 
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import (
     QApplication,
     QMessageBox,
 )
@@ -38,10 +38,10 @@ class WindowLifecycleMixin:
             reply = QMessageBox.question(
                 self, "Exit",
                 "A download or fetch is still in progress. Exit anyway?",
-                QMessageBox.Yes | QMessageBox.No,
-                QMessageBox.No,
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
             )
-            if reply != QMessageBox.Yes:
+            if reply != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
 
@@ -72,7 +72,7 @@ class WindowLifecycleMixin:
     def show_preferences(self):
         """Show preferences dialog"""
         dialog = PreferencesDialog(self)
-        dialog.exec_()
+        dialog.exec()
 
     def show_about(self):
         """Show about dialog"""
@@ -83,10 +83,10 @@ class WindowLifecycleMixin:
         help_text = HELP_GETTING_STARTED + HELP_YOUTUBE_AUTH + HELP_SUPPORTED_SITES + HELP_MORE_INFO
         msg = QMessageBox(self)
         msg.setWindowTitle(HELP_WINDOW_TITLE)
-        msg.setTextFormat(Qt.RichText)
+        msg.setTextFormat(Qt.TextFormat.RichText)
         msg.setText(help_text)
-        msg.setIcon(QMessageBox.Information)
-        msg.exec_()
+        msg.setIcon(QMessageBox.Icon.Information)
+        msg.exec()
 
     def apply_theme(self, theme_name):
         """Apply *theme_name* ('uq', 'dark' or 'light') to the whole application."""
@@ -134,7 +134,7 @@ class WindowLifecycleMixin:
 
     def _watch_uq_theme(self):
         """Re-apply the theme when uQ rewrites tokens.json (only while on "uq")."""
-        from PyQt5.QtCore import QFileSystemWatcher, QTimer
+        from PyQt6.QtCore import QFileSystemWatcher, QTimer
 
         from themes import tokens_path
         if not hasattr(self, "_theme_watcher"):

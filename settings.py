@@ -1,6 +1,6 @@
 """Persistent application settings via QSettings (no cookies or secrets stored)."""
 
-from PyQt5.QtCore import QSettings
+from PyQt6.QtCore import QSettings
 
 from constants import DEFAULT_BROWSER_PREFERENCE, DEFAULT_OUTPUT_DIR
 from themes import DEFAULT_THEME

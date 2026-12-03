@@ -1,7 +1,7 @@
 # Maintainer: asafelobotomy <213836723+asafelobotomy@users.noreply.github.com>
 #
 # The AUR package: AV Morning Star from a tagged release's source, running on
-# the system's Python, PyQt5 and yt-dlp (no bundled copies). The tag-release
+# the system's Python, PyQt6 and yt-dlp (no bundled copies). The tag-release
 # workflow writes the published copy (version and checksum filled in, plus
 # .SRCINFO) into its `aur` artifact.
 
@@ -13,7 +13,7 @@ pkgdesc='Video and audio downloader for YouTube, Odysee and 1000+ sites (a yt-dl
 arch=('any')
 url='https://github.com/asafelobotomy/AV-Morning-Star'
 license=('MIT')
-depends=('python' 'python-pyqt5' 'yt-dlp' 'python-mutagen' 'ffmpeg')
+depends=('python' 'python-pyqt6' 'yt-dlp' 'python-mutagen' 'ffmpeg')
 optdepends=('deno: YouTube proof-of-origin tokens (recommended by yt-dlp)'
             'nodejs: YouTube proof-of-origin tokens, if deno is not installed'
             'python-syncedlyrics: more lyrics sources when LRCLIB has none')

@@ -14,13 +14,13 @@
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U5R225QZH3)
 
-[**⬇ Download AppImage**](https://github.com/asafelobotomy/AV-Morning-Star/releases/latest) · [Documentation](docs/README.md) · [Report a Bug](https://github.com/asafelobotomy/AV-Morning-Star/issues)
+[**⬇ Install from the AUR**](https://aur.archlinux.org/packages/av-morning-star) · [Documentation](docs/README.md) · [Report a Bug](https://github.com/asafelobotomy/AV-Morning-Star/issues)
 
 </div>
 
 ---
 
-AV Morning Star is a desktop application for downloading video and audio from YouTube, Odysee, and 1000+ other sites. It wraps [yt-dlp](https://github.com/yt-dlp/yt-dlp) in a clean PyQt5 GUI, adds smart YouTube authentication, real-time progress, audio/video post-processing, and a flexible filename template system — all packaged as a self-contained Linux AppImage.
+AV Morning Star is a desktop application for downloading video and audio from YouTube, Odysee, and 1000+ other sites. It wraps [yt-dlp](https://github.com/yt-dlp/yt-dlp) in a clean PyQt6 GUI, adds smart YouTube authentication, real-time progress, audio/video post-processing, and a flexible filename template system — packaged for Arch Linux on the AUR.
 
 ---
 
@@ -88,33 +88,15 @@ Click tags to compose the output filename. Supported tokens:
 
 ## Installation
 
-### AppImage (recommended)
+### Arch Linux (AUR)
 
 ```bash
-# Download
-wget https://github.com/asafelobotomy/AV-Morning-Star/releases/download/v0.4.6/AV-Morning-Star-0.4.6-x86_64.AppImage
-
-# Make executable and run
-chmod +x AV-Morning-Star-0.4.6-x86_64.AppImage
-./AV-Morning-Star-0.4.6-x86_64.AppImage
+yay -S av-morning-star
 ```
 
-The AppImage is self-contained (~63 MB). It requires:
-- **FFmpeg** — for audio/video processing
-- **Deno**, **Node.js 22+ LTS**, or another JS runtime — for YouTube PO token generation (recommended; app works without it but YouTube reliability improves significantly)
-
-Install FFmpeg:
-
-```bash
-# Debian/Ubuntu
-sudo apt install ffmpeg
-
-# Fedora
-sudo dnf install ffmpeg
-
-# Arch
-sudo pacman -S ffmpeg
-```
+The AUR is the only packaged install route. The package uses the system's Python, PyQt6,
+yt-dlp and FFmpeg. **Deno** or **Node.js** (optional dependencies) make YouTube downloads more
+reliable (proof-of-origin tokens).
 
 ### From Source
 
@@ -135,21 +117,12 @@ python3 main.py
 
 **Requirements:** Python 3.11+, FFmpeg, and optionally a JS runtime for YouTube.
 
-### Build AppImage from Source
-
-```bash
-chmod +x scripts/build-appimage.sh
-./scripts/build-appimage.sh
-```
-
-Outputs `AV-Morning-Star-<version>-x86_64.AppImage` in the project root.
-
 ---
 
 ## Usage
 
 ```
-1. Launch             →  ./AV-Morning-Star-0.4.6-x86_64.AppImage
+1. Launch             →  av-morning-star (or AV Morning Star in the app menu)
 2. Set authentication →  Tools > Preferences  (leave on "Auto" by default)
 3. Paste a URL        →  YouTube playlist, Odysee channel, any supported site
 4. Click Fetch        →  Retrieves title, duration, and uploader for each item
@@ -172,7 +145,7 @@ For most videos no login is needed. When YouTube requires authentication:
 
 ```
 AV-Morning-Star/
-├── main.py                  # GUI application (PyQt5)
+├── main.py                  # GUI application (PyQt6)
 ├── threads.py               # URLScraperThread and DownloadThread workers
 ├── dialogs.py               # Preferences and other dialogs
 ├── single_instance.py       # one window per session (local socket)
@@ -187,7 +160,6 @@ AV-Morning-Star/
 │   ├── podcast_page.py      # Podcast RSS feeds
 │   └── generic.py           # Fallback (Odysee + 1000+ yt-dlp sites)
 ├── scripts/
-│   └── build-appimage.sh    # Reproducible AppImage build
 ├── tests/                   # 124 unit tests (unittest)
 └── packaging/               # .desktop and AppStream metadata
 ```
@@ -261,7 +233,7 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for t
 ## Credits
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — video downloading engine
-- [PyQt5](https://www.riverbankcomputing.com/software/pyqt/) — GUI framework
+- [PyQt6](https://www.riverbankcomputing.com/software/pyqt/) — GUI framework
 - [FFmpeg](https://ffmpeg.org/) — audio/video processing
 - [Deno](https://deno.com/) — JavaScript runtime for YouTube PO tokens
 
@@ -269,4 +241,4 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for t
 
 > **Disclaimer:** This tool is for personal, lawful use only. Respect copyright law, website terms of service, and creator permissions. The authors are not responsible for misuse.
 
-<div align="center"><sub>AV Morning Star v0.4.6 · Linux x86_64</sub></div>
+<div align="center"><sub>AV Morning Star v0.5.0 · Linux x86_64</sub></div>

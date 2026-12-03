@@ -24,7 +24,7 @@ def socket_path():
 
 def forward_to_running(path):
     """Ask a running copy to show itself. True if one answered."""
-    from PyQt5.QtNetwork import QLocalSocket  # imported here so main.py imports without QtNetwork (tests stub PyQt5)
+    from PyQt6.QtNetwork import QLocalSocket  # imported here so main.py imports without QtNetwork (tests stub PyQt6)
 
     probe = QLocalSocket()
     probe.connectToServer(path)
@@ -41,10 +41,10 @@ def listen(path, on_show, parent=None):
     asks. A socket left by a copy that crashed is taken over. Returns the
     server, or None if it couldn't listen (then a second start opens a second
     window)."""
-    from PyQt5.QtNetwork import QLocalServer
+    from PyQt6.QtNetwork import QLocalServer
 
     server = QLocalServer(parent)
-    server.setSocketOptions(QLocalServer.UserAccessOption)
+    server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
     if not server.listen(path):
         QLocalServer.removeServer(path)
         if not server.listen(path):

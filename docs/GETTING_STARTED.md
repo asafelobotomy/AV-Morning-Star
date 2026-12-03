@@ -166,7 +166,7 @@ Install FFmpeg:
 sudo apt install ffmpeg  # Ubuntu/Debian
 ```
 
-### "Import Error: No module named PyQt5"
+### "Import Error: No module named PyQt6"
 Activate the virtual environment and install dependencies:
 ```bash
 source .venv/bin/activate

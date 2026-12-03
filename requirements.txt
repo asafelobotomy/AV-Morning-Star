@@ -1,4 +1,4 @@
-PyQt5==5.15.11
+PyQt6==6.12.1
 yt-dlp==2026.11.23
 mutagen==1.48.1
 syncedlyrics>=1.0.1

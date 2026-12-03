@@ -11,11 +11,11 @@ def _fake_qt_class(name):
     return type(name, (object,), {'__init__': lambda self, *a, **kw: None})
 
 
-_qtcore = types.ModuleType('PyQt5.QtCore')
+_qtcore = types.ModuleType('PyQt6.QtCore')
 _qtcore.QSettings = _fake_qt_class('QSettings')
-_pyqt5 = types.ModuleType('PyQt5')
-sys.modules['PyQt5'] = _pyqt5
-sys.modules['PyQt5.QtCore'] = _qtcore
+_pyqt6 = types.ModuleType('PyQt6')
+sys.modules['PyQt6'] = _pyqt6
+sys.modules['PyQt6.QtCore'] = _qtcore
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

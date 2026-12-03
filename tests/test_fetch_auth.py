@@ -1,7 +1,7 @@
 """
 Tests for pure-logic methods in main.py — no display required.
 
-PyQt5 and yt_dlp are replaced with minimal stub modules before main is imported
+PyQt6 and yt_dlp are replaced with minimal stub modules before main is imported
 so that tests are runnable without the full downloader stack installed.
 """
 
@@ -17,31 +17,31 @@ def _fake_qt_class(name):
     return type(name, (object,), {'__init__': lambda self, *a, **kw: None})
 
 
-# ---- Provide minimal PyQt5 stubs before any import of main ----
-_qtwidgets = types.ModuleType('PyQt5.QtWidgets')
+# ---- Provide minimal PyQt6 stubs before any import of main ----
+_qtwidgets = types.ModuleType('PyQt6.QtWidgets')
 for _cn in ['QApplication', 'QMainWindow', 'QWidget', 'QVBoxLayout',
             'QHBoxLayout', 'QPushButton', 'QLineEdit', 'QLabel',
             'QComboBox', 'QProgressBar', 'QCheckBox', 'QScrollArea',
             'QGroupBox', 'QMessageBox', 'QFileDialog', 'QSplashScreen',
-            'QGridLayout', 'QDialog']:
+            'QGridLayout', 'QDialog', 'QSizePolicy']:
     setattr(_qtwidgets, _cn, _fake_qt_class(_cn))
 
-_qtcore = types.ModuleType('PyQt5.QtCore')
+_qtcore = types.ModuleType('PyQt6.QtCore')
 for _cn in ['QThread', 'QTimer', 'QSettings']:
     setattr(_qtcore, _cn, _fake_qt_class(_cn))
 _qtcore.pyqtSignal = lambda *a, **kw: MagicMock()
 _qtcore.Qt = MagicMock()
 
-_qtgui = types.ModuleType('PyQt5.QtGui')
+_qtgui = types.ModuleType('PyQt6.QtGui')
 for _cn in ['QIcon', 'QFont', 'QPixmap', 'QPainter', 'QPainterPath']:
     setattr(_qtgui, _cn, _fake_qt_class(_cn))
 
-_pyqt5 = types.ModuleType('PyQt5')
+_pyqt6 = types.ModuleType('PyQt6')
 
-sys.modules['PyQt5'] = _pyqt5
-sys.modules['PyQt5.QtWidgets'] = _qtwidgets
-sys.modules['PyQt5.QtCore'] = _qtcore
-sys.modules['PyQt5.QtGui'] = _qtgui
+sys.modules['PyQt6'] = _pyqt6
+sys.modules['PyQt6.QtWidgets'] = _qtwidgets
+sys.modules['PyQt6.QtCore'] = _qtcore
+sys.modules['PyQt6.QtGui'] = _qtgui
 
 # ---- Stub yt_dlp so logic-only tests run without the downloader installed ----
 _yt_dlp = types.ModuleType('yt_dlp')
@@ -196,7 +196,7 @@ class TestBotErrorCookieScan(unittest.TestCase):
 
     def _bot_error(self, app, consent):
         box = MagicMock()
-        box.Yes, box.No = 1, 2
+        box.StandardButton.Yes, box.StandardButton.No = 1, 2
         box.question.return_value = 1 if consent else 2
         with patch('app_mixins.fetch_auth.QMessageBox', box), \
                 patch('app_mixins.fetch_auth.CookieScanThread') as scan:

@@ -1,6 +1,6 @@
 """Download options and progress UI for MediaDownloaderApp."""
 
-from PyQt5.QtWidgets import (
+from PyQt6.QtWidgets import (
     QComboBox,
     QGridLayout,
     QGroupBox,

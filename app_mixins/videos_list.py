@@ -1,7 +1,7 @@
 """Mixin methods for MediaDownloaderApp."""
 
 
-from PyQt5.QtWidgets import (
+from PyQt6.QtWidgets import (
     QFileDialog,
 )
 

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
+### Changed
+
+- **Qt 6.** The app runs on PyQt6 instead of PyQt5 (Qt 5 is end of life). The AUR package now
+  depends on `python-pyqt6`. No visible change.
+
+### Removed
+
+- The AppImage build (`scripts/build-appimage.sh`): the AUR is the only install route.
+
 ## [0.4.6] - 2026-11-22
 
 ### Changed

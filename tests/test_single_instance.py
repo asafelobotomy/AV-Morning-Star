@@ -5,10 +5,10 @@ import tempfile
 import unittest
 
 try:
-    from PyQt5.QtCore import QCoreApplication
-    from PyQt5.QtNetwork import QLocalServer  # noqa: F401
+    from PyQt6.QtCore import QCoreApplication
+    from PyQt6.QtNetwork import QLocalServer  # noqa: F401
     HAVE_QT = True
-except ImportError:  # the stubbed test runs have no real PyQt5
+except ImportError:  # the stubbed test runs have no real PyQt6
     HAVE_QT = False
 
 import single_instance
@@ -40,7 +40,7 @@ class SocketPathTests(unittest.TestCase):
                     os.environ["XDG_RUNTIME_DIR"] = old
 
 
-@unittest.skipUnless(HAVE_QT, "needs PyQt5.QtNetwork")
+@unittest.skipUnless(HAVE_QT, "needs PyQt6.QtNetwork")
 class ForwardTests(unittest.TestCase):
     def setUp(self):
         self.app = QCoreApplication.instance() or QCoreApplication([])

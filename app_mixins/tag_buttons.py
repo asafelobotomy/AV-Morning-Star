@@ -1,7 +1,7 @@
 """Filename template tag button styling helpers."""
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import QPushButton
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QPushButton
 
 from themes import DARK
 
@@ -14,7 +14,7 @@ def create_tag_button(app, tag, *, is_selected=False):
     btn = QPushButton(display_text)
     btn.setFixedHeight(26)
     btn.setMinimumWidth(80)
-    btn.setCursor(Qt.PointingHandCursor)
+    btn.setCursor(Qt.CursorShape.PointingHandCursor)
     btn.tag = tag
 
     if is_selected:

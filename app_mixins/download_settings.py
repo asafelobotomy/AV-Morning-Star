@@ -3,7 +3,7 @@
 import os
 import pathlib
 
-from PyQt5.QtWidgets import QMessageBox
+from PyQt6.QtWidgets import QMessageBox
 
 _CODEC_MAP = {
     'MP3': 'mp3',

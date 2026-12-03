@@ -10,7 +10,7 @@ AV Morning Star uses a **modular extractor architecture** that separates platfor
 
 | Module | Role |
 |--------|------|
-| `main.py` | PyQt5 GUI (`MediaDownloaderApp`) and application entry point |
+| `main.py` | PyQt6 GUI (`MediaDownloaderApp`) and application entry point |
 | `threads.py` | `URLScraperThread` and `DownloadThread` worker threads |
 | `dialogs.py` | Preferences and other modal dialogs |
 | `settings.py` | Persistent user preferences via QSettings (auth mode, theme, output path) |
