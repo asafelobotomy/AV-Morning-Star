@@ -2,19 +2,18 @@
 # Regenerate with:
 #   python3 -m venv /tmp/fresh && source /tmp/fresh/bin/activate \
 #     && pip install -r requirements.txt && pip freeze > requirements-lock.txt
-# Last updated: 2026-11-04
+# Last updated: 2026-12-03
 beautifulsoup4==4.15.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 idna==3.20
 mutagen==1.48.1
-pillow==13.0.0
 PyQt5==5.15.11
 PyQt5-Qt5==5.15.19
 PyQt5_sip==12.20.1
-RapidFuzz==3.14.6
+RapidFuzz==3.14.7
 requests==2.34.2
-soupsieve==4.1.3
+soupsieve==4.1.4
 syncedlyrics==1.0.1
 typing_extensions==4.16.0
 urllib3==2.8.0
