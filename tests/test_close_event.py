@@ -1,7 +1,7 @@
 """
 Tests for pure-logic methods in main.py — no display required.
 
-PyQt5 and yt_dlp are replaced with minimal stub modules before main is imported
+PyQt6 and yt_dlp are replaced with minimal stub modules before main is imported
 so that tests are runnable without the full downloader stack installed.
 """
 
@@ -17,31 +17,31 @@ def _fake_qt_class(name):
     return type(name, (object,), {'__init__': lambda self, *a, **kw: None})
 
 
-# ---- Provide minimal PyQt5 stubs before any import of main ----
-_qtwidgets = types.ModuleType('PyQt5.QtWidgets')
+# ---- Provide minimal PyQt6 stubs before any import of main ----
+_qtwidgets = types.ModuleType('PyQt6.QtWidgets')
 for _cn in ['QApplication', 'QMainWindow', 'QWidget', 'QVBoxLayout',
             'QHBoxLayout', 'QPushButton', 'QLineEdit', 'QLabel',
             'QComboBox', 'QProgressBar', 'QCheckBox', 'QScrollArea',
             'QGroupBox', 'QMessageBox', 'QFileDialog', 'QSplashScreen',
-            'QGridLayout', 'QDialog']:
+            'QGridLayout', 'QDialog', 'QSizePolicy']:
     setattr(_qtwidgets, _cn, _fake_qt_class(_cn))
 
-_qtcore = types.ModuleType('PyQt5.QtCore')
+_qtcore = types.ModuleType('PyQt6.QtCore')
 for _cn in ['QThread', 'QTimer', 'QSettings']:
     setattr(_qtcore, _cn, _fake_qt_class(_cn))
 _qtcore.pyqtSignal = lambda *a, **kw: MagicMock()
 _qtcore.Qt = MagicMock()
 
-_qtgui = types.ModuleType('PyQt5.QtGui')
+_qtgui = types.ModuleType('PyQt6.QtGui')
 for _cn in ['QIcon', 'QFont', 'QPixmap', 'QPainter', 'QPainterPath']:
     setattr(_qtgui, _cn, _fake_qt_class(_cn))
 
-_pyqt5 = types.ModuleType('PyQt5')
+_pyqt6 = types.ModuleType('PyQt6')
 
-sys.modules['PyQt5'] = _pyqt5
-sys.modules['PyQt5.QtWidgets'] = _qtwidgets
-sys.modules['PyQt5.QtCore'] = _qtcore
-sys.modules['PyQt5.QtGui'] = _qtgui
+sys.modules['PyQt6'] = _pyqt6
+sys.modules['PyQt6.QtWidgets'] = _qtwidgets
+sys.modules['PyQt6.QtCore'] = _qtcore
+sys.modules['PyQt6.QtGui'] = _qtgui
 
 # ---- Stub yt_dlp so logic-only tests run without the downloader installed ----
 _yt_dlp = types.ModuleType('yt_dlp')
@@ -108,9 +108,9 @@ class TestCloseEvent(unittest.TestCase):
         app.download_thread = mock_thread
         event = self._make_event()
         with patch('app_mixins.window_lifecycle.QMessageBox') as mock_mb:
-            mock_mb.Yes = 0x4000
-            mock_mb.No = 0x10000
-            mock_mb.question.return_value = mock_mb.No
+            mock_mb.StandardButton.Yes = 0x4000
+            mock_mb.StandardButton.No = 0x10000
+            mock_mb.question.return_value = mock_mb.StandardButton.No
             app.closeEvent(event)
         event.ignore.assert_called_once()
         event.accept.assert_not_called()
@@ -124,9 +124,9 @@ class TestCloseEvent(unittest.TestCase):
         app.scraper_thread = mock_thread
         event = self._make_event()
         with patch('app_mixins.window_lifecycle.QMessageBox') as mock_mb:
-            mock_mb.Yes = 0x4000
-            mock_mb.No = 0x10000
-            mock_mb.question.return_value = mock_mb.Yes
+            mock_mb.StandardButton.Yes = 0x4000
+            mock_mb.StandardButton.No = 0x10000
+            mock_mb.question.return_value = mock_mb.StandardButton.Yes
             app.closeEvent(event)
         mock_thread.requestInterruption.assert_called_once()
         mock_thread.terminate.assert_not_called()
@@ -141,10 +141,10 @@ class TestCloseEvent(unittest.TestCase):
         app.download_thread = mock_thread
         event = self._make_event()
         with patch('app_mixins.window_lifecycle.QMessageBox') as mock_mb:
-            mock_mb.Yes = 0x4000
-            mock_mb.No = 0x10000
-            mock_mb.question.return_value = mock_mb.Yes
-            mock_mb.Warning = MagicMock()
+            mock_mb.StandardButton.Yes = 0x4000
+            mock_mb.StandardButton.No = 0x10000
+            mock_mb.question.return_value = mock_mb.StandardButton.Yes
+            mock_mb.Icon.Warning = MagicMock()
             mock_mb.warning = MagicMock()
             app.closeEvent(event)
         mock_thread.requestInterruption.assert_called_once()

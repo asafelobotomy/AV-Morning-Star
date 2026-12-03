@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 import yt_dlp
-from PyQt5.QtCore import QThread, pyqtSignal
+from PyQt6.QtCore import QThread, pyqtSignal
 
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor

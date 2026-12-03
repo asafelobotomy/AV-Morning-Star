@@ -2,15 +2,16 @@
 
 import os
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QFont, QIcon, QPixmap
-from PyQt5.QtWidgets import (
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QFont, QIcon, QPixmap
+from PyQt6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -56,7 +57,7 @@ class UILayoutMixin:
         view_menu = menubar.addMenu("View")
         theme_menu = view_menu.addMenu("Theme")
         self.theme_actions = {}
-        from PyQt5.QtWidgets import QActionGroup
+        from PyQt6.QtGui import QActionGroup
         theme_group = QActionGroup(self)
         for key, label in (("uq", "uQ (follow system)"), ("dark", "Dark"), ("light", "Light")):
             action = theme_menu.addAction(label)
@@ -91,18 +92,20 @@ class UILayoutMixin:
         if os.path.exists(icon_path):
             icon_label = QLabel()
             pixmap = QPixmap(icon_path)
-            scaled_pixmap = pixmap.scaled(60, 60, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            scaled_pixmap = pixmap.scaled(
+                60, 60, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
+            )
             icon_label.setPixmap(make_circular_pixmap(scaled_pixmap))
             banner_layout.addWidget(icon_label)
 
         title_layout = QVBoxLayout()
         title = QLabel(APP_NAME)
-        title.setFont(QFont("Arial", 16, QFont.Bold))
-        title.setAlignment(Qt.AlignCenter)
+        title.setFont(QFont("Arial", 16, QFont.Weight.Bold))
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_layout.addWidget(title)
 
         subtitle = QLabel(APP_SUBTITLE)
-        subtitle.setAlignment(Qt.AlignCenter)
+        subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_layout.addWidget(subtitle)
 
         banner_layout.addLayout(title_layout)
@@ -133,7 +136,7 @@ class UILayoutMixin:
         scroll.setWidgetResizable(True)
         scroll.setMinimumHeight(120)
         scroll.setMaximumHeight(180)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
         self.videos_container = QWidget()
         self.videos_container_layout = QVBoxLayout(self.videos_container)
@@ -161,7 +164,7 @@ class UILayoutMixin:
         filename_layout.addWidget(QLabel("Selected Tags (click to remove):"))
 
         selected_frame = QWidget()
-        selected_frame.setSizePolicy(QWidget().sizePolicy().Expanding, QWidget().sizePolicy().Minimum)
+        selected_frame.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self.selected_tags_layout = FlowLayout(selected_frame)
         self.selected_tags_layout.setSpacing(10)
         filename_layout.addWidget(selected_frame)
@@ -171,7 +174,7 @@ class UILayoutMixin:
         filename_layout.addWidget(QLabel("Available Tags (click to add):"))
 
         available_frame = QWidget()
-        available_frame.setSizePolicy(QWidget().sizePolicy().Expanding, QWidget().sizePolicy().Minimum)
+        available_frame.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self.available_tags_layout = FlowLayout(available_frame)
         self.available_tags_layout.setSpacing(10)
         filename_layout.addWidget(available_frame)

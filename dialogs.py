@@ -1,7 +1,7 @@
 """Application dialog windows."""
 
-from PyQt5.QtGui import QFont
-from PyQt5.QtWidgets import (
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
     QComboBox,
     QDialog,
     QGroupBox,
@@ -36,7 +36,7 @@ class PreferencesDialog(QDialog):
         layout = QVBoxLayout(self)
 
         title = QLabel("Preferences")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 14, QFont.Weight.Bold))
         layout.addWidget(title)
 
         layout.addSpacing(20)

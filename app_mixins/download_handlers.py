@@ -2,8 +2,8 @@
 
 import os
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import QMessageBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QMessageBox
 
 from threads import DownloadThread
 
@@ -19,9 +19,9 @@ def _plain_message(parent, icon, title, message):
     box = QMessageBox(parent)
     box.setWindowTitle(title)
     box.setIcon(icon)
-    box.setTextFormat(Qt.PlainText)
+    box.setTextFormat(Qt.TextFormat.PlainText)
     box.setText(message)
-    box.exec_()
+    box.exec()
 
 
 class DownloadHandlersMixin:
@@ -92,7 +92,7 @@ class DownloadHandlersMixin:
         self.status_label.setText(message)
         # finished also fires for cancelled and mixed-result runs.
         self.statusBar().showMessage(message.splitlines()[0])
-        _plain_message(self, QMessageBox.Information, "Success", message)
+        _plain_message(self, QMessageBox.Icon.Information, "Success", message)
 
     def on_download_error(self, error):
         self.download_btn.setEnabled(True)
@@ -100,4 +100,4 @@ class DownloadHandlersMixin:
         self.progress_bar.setValue(0)
         self.status_label.setText("Download failed")
         self.statusBar().showMessage("Download failed - check error message")
-        _plain_message(self, QMessageBox.Critical, "Error", error)
+        _plain_message(self, QMessageBox.Icon.Critical, "Error", error)

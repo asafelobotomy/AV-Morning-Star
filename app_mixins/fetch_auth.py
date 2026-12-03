@@ -2,8 +2,8 @@
 
 from urllib.parse import urlparse
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import QMessageBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QMessageBox
 
 from constants import drm_display_name, is_drm_host
 from extractors import is_youtube_url, platform_name_for_url
@@ -13,7 +13,7 @@ from .cookie_errors import auth_help_message, parse_cookie_error
 
 
 def _critical_plain(parent, title, message):
-    """Show a QMessageBox.Critical with the message rendered as plain text.
+    """Show a QMessageBox.Icon.Critical with the message rendered as plain text.
 
     Qt's static QMessageBox methods use AutoText which silently promotes to
     RichText when the string contains HTML-like characters.  This helper
@@ -22,10 +22,10 @@ def _critical_plain(parent, title, message):
     """
     box = QMessageBox(parent)
     box.setWindowTitle(title)
-    box.setIcon(QMessageBox.Critical)
-    box.setTextFormat(Qt.PlainText)
+    box.setIcon(QMessageBox.Icon.Critical)
+    box.setTextFormat(Qt.TextFormat.PlainText)
     box.setText(message)
-    box.exec_()
+    box.exec()
 
 
 class FetchAuthMixin:
@@ -122,10 +122,10 @@ class FetchAuthMixin:
                 "May AV Morning Star check your installed browsers for a YouTube "
                 "login and retry with it?\n\n"
                 "Cookies are read locally by yt-dlp and are never saved by this app.",
-                QMessageBox.Yes | QMessageBox.No,
-                QMessageBox.Yes,
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.Yes,
             )
-            if reply != QMessageBox.Yes:
+            if reply != QMessageBox.StandardButton.Yes:
                 self._youtube_auth_handled = False
                 self.fetch_btn.setEnabled(True)
                 self.status_label.setText("Authentication declined")
@@ -171,8 +171,8 @@ class FetchAuthMixin:
         self.statusBar().showMessage("YouTube authentication required")
         box = QMessageBox(self)
         box.setWindowTitle("Authentication Required")
-        box.setIcon(QMessageBox.Warning)
-        box.setTextFormat(Qt.PlainText)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setTextFormat(Qt.TextFormat.PlainText)
         box.setText(auth_help_message(self._auth_error))
-        box.exec_()
+        box.exec()
 

@@ -1,6 +1,6 @@
 """Video and audio download option panel builders."""
 
-from PyQt5.QtWidgets import QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from constants import AUDIO_BITRATES, AUDIO_CODECS, VIDEO_CONTAINERS, VIDEO_QUALITIES
 

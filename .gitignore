@@ -2,14 +2,6 @@
 build/
 dist/
 *.spec
-*.AppImage
-*.AppImage.zsync
-squashfs-root/
-appimagetool-x86_64.AppImage
-
-# Checksums emitted by scripts/build-appimage.sh (not source)
-*.AppImage.md5
-*.AppImage.sha256
 
 # ===== Python =====
 __pycache__/

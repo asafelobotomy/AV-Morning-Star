@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 AV Morning Star - Media Downloader
-A PyQt5 application for downloading videos and audio from URLs
+A PyQt6 application for downloading videos and audio from URLs
 """
 
 import os
@@ -26,9 +26,9 @@ if os.path.exists(deno_path) and deno_path not in os.environ.get('PATH', ''):
     os.environ['PATH'] = f"{deno_path}:{os.environ.get('PATH', '')}"
     os.environ['DENO_INSTALL'] = os.path.expanduser('~/.deno')
 
-from PyQt5.QtCore import Qt, QTimer  # noqa: E402
-from PyQt5.QtGui import QIcon, QPixmap  # noqa: E402
-from PyQt5.QtWidgets import QApplication, QMainWindow, QSplashScreen  # noqa: E402
+from PyQt6.QtCore import Qt, QTimer  # noqa: E402
+from PyQt6.QtGui import QIcon, QPixmap  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMainWindow, QSplashScreen  # noqa: E402
 
 import single_instance  # noqa: E402
 from app_mixins import (  # noqa: E402
@@ -71,22 +71,22 @@ class MediaDownloaderApp(
 
 
 def _excepthook(exc_type, exc_value, exc_tb):
-    """Log uncaught exceptions instead of letting PyQt5 abort the process.
+    """Log uncaught exceptions instead of letting PyQt6 abort the process.
 
-    Without a custom hook, PyQt5 calls qFatal() on any exception raised in a
+    Without a custom hook, PyQt6 calls qFatal() on any exception raised in a
     slot, killing the whole app (and every in-flight download) with SIGABRT.
     """
     traceback.print_exception(exc_type, exc_value, exc_tb)
     app = QApplication.instance()
     if app is None:
         return
-    from PyQt5.QtWidgets import QMessageBox
+    from PyQt6.QtWidgets import QMessageBox
     box = QMessageBox(app.activeWindow())
     box.setWindowTitle("Unexpected Error")
-    box.setIcon(QMessageBox.Critical)
-    box.setTextFormat(Qt.PlainText)
+    box.setIcon(QMessageBox.Icon.Critical)
+    box.setTextFormat(Qt.TextFormat.PlainText)
     box.setText(f"An unexpected error occurred:\n\n{exc_type.__name__}: {exc_value}")
-    box.exec_()
+    box.exec()
 
 
 def main():
@@ -111,9 +111,10 @@ def main():
     if os.path.exists(icon_path):
         splash_pix = QPixmap(icon_path)
         scaled_splash = splash_pix.scaled(
-            ICON_SPLASH_SIZE, ICON_SPLASH_SIZE, Qt.KeepAspectRatio, Qt.SmoothTransformation,
+            ICON_SPLASH_SIZE, ICON_SPLASH_SIZE,
+            Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
         )
-        splash = QSplashScreen(make_circular_pixmap(scaled_splash), Qt.WindowStaysOnTopHint)
+        splash = QSplashScreen(make_circular_pixmap(scaled_splash), Qt.WindowType.WindowStaysOnTopHint)
         splash.show()
         app.processEvents()
 
@@ -126,7 +127,7 @@ def main():
         windows.append(window)
         window.show()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec())
 
 
 if __name__ == '__main__':

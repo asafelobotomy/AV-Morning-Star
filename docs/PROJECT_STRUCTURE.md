@@ -4,7 +4,7 @@
 
 ```
 AV-Morning-Star/
-├── main.py                 # PyQt5 GUI entry point (~100 lines)
+├── main.py                 # PyQt6 GUI entry point (~100 lines)
 ├── app_mixins/             # MediaDownloaderApp behaviour mixins
 │   ├── ui_layout.py        # Main window shell
 │   ├── ui_options.py       # Download options + progress
