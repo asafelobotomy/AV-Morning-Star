@@ -65,23 +65,15 @@ pip install -r requirements.txt
 python3 main.py
 ```
 
-## 📦 Building AppImage
+## 📦 Installing
 
-To create a portable AppImage:
+AV Morning Star is installed from the AUR:
 
 ```bash
-./scripts/build-appimage.sh
+paru -S av-morning-star
 ```
 
-This will create `AV-Morning-Star-0.4.5-x86_64.AppImage` which you can:
-- Run on any Linux distribution
-- Share with others
-- Run without installation
-
-After building, run it with:
-```bash
-./AV-Morning-Star-0.4.5-x86_64.AppImage
-```
+Bindle installs it for you on a uQ system, and `bindleup` keeps it up to date.
 
 ## 🎯 Usage Examples
 
@@ -134,7 +126,7 @@ AV Morning Star/
 ├── start.sh                   # Quick start script
 ├── av-morning-star.png        # Application icon
 ├── scripts/
-│   ├── build-appimage.sh      # AppImage build script
+│   ├── aur-files.sh           # Writes the AUR package files
 │   ├── test.sh                # Test script
 │   └── create_icon.py         # Icon generator
 ├── packaging/
