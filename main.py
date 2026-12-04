@@ -10,6 +10,7 @@ import traceback
 
 from constants import (
     APP_FULL_TITLE,
+    APP_VERSION,
     DEFAULT_FILENAME_TAGS,
     ICON_FILENAME,
     ICON_SPLASH_SIZE,
@@ -90,7 +91,30 @@ def _excepthook(exc_type, exc_value, exc_tb):
     box.exec()
 
 
+_USAGE = """Usage: av-morning-star [OPTION]
+
+AV Morning Star's window: download video and audio from links.
+
+  -V, --version  print the version
+  -h, --help     print this help
+"""
+
+
+def answer_version_or_help(argv):
+    """`--version` and `--help` answer on the terminal, before anything needs a display."""
+    for arg in argv[1:]:
+        if arg in ('--version', '-V'):
+            print(f"av-morning-star {APP_VERSION}")
+            return True
+        if arg in ('--help', '-h'):
+            print(_USAGE, end='')
+            return True
+    return False
+
+
 def main():
+    if answer_version_or_help(sys.argv):
+        return
     os.environ['RESOURCE_NAME'] = 'av-morning-star'
     sys.excepthook = _excepthook
 

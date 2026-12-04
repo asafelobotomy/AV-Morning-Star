@@ -17,6 +17,11 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.2" date="2026-12-04">
+      <description>
+        <p>av-morning-star answers --version and --help on the terminal without a display.</p>
+      </description>
+    </release>
     <release version="0.5.1" date="2026-12-04">
       <description>
         <p>The mouse wheel only scrolls: it no longer changes a combo box, number box, slider or tab the pointer is over.</p>

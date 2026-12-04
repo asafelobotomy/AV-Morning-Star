@@ -1,6 +1,6 @@
 # Constants Library Documentation
 
-**Version**: 0.5.1  
+**Version**: 0.5.2  
 **Module**: `constants.py`
 
 ## Overview
