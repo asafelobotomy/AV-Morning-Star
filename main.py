@@ -41,6 +41,7 @@ from app_mixins import (  # noqa: E402
     VideosListMixin,
     WindowLifecycleMixin,
 )
+from themes.uq_wheel import guard_widgets  # noqa: E402
 from ui_widgets import make_circular_pixmap  # noqa: E402
 
 
@@ -94,6 +95,9 @@ def main():
     sys.excepthook = _excepthook
 
     app = QApplication(sys.argv)
+    # The mouse wheel only scrolls: it never changes a combo box, number box, slider or tab the
+    # pointer is over (uQ's uq-wheel kit).
+    guard_widgets(app)
     app.setStyle("Fusion")
     app.setApplicationName("av-morning-star")
     app.setApplicationDisplayName(APP_FULL_TITLE)

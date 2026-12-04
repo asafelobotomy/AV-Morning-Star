@@ -7,3 +7,7 @@ files = ["themes/uq_theme.py"]
 [uq-loc]
 version = "1.0.0"
 files = ["scripts/check-loc.sh"]
+
+[uq-wheel]
+version = "1.0.0"
+files = ["themes/uq_wheel.py"]
