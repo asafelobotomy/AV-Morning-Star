@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-04
+
+### Fixed
+
+- **The mouse wheel only scrolls.** Scrolling with the pointer passing over a combo box, number
+  box or slider changed that setting, and over a row of tabs it switched tab. The wheel now
+  scrolls the page and never changes a control (uQ's `uq-wheel` kit, pinned in `uq/native.toml`).
+
 ## [0.5.0] - 2026-12-03
 
 ### Changed
