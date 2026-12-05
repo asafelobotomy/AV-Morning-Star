@@ -19,7 +19,7 @@ import os
 import re
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 COLORS = ("bg", "surface", "surface_alt", "overlay", "text", "text_muted",
           "accent", "accent_text", "border", "success", "warning", "error")
