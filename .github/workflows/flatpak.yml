@@ -1,0 +1,71 @@
+name: Flatpak
+
+# Builds the Flatpak (packaging/flatpak/$APP_ID.yml) on Flathub's runtime, installs the bundle,
+# and runs packaging/flatpak/smoke.sh: the app must open a window under Xvfb and follow a uQ
+# theme swap. On a release (release.yml calls this with the tag) the bundle is attached to it.
+# Flathub itself is not involved: the AUR stays the main way to install.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to attach the bundle to
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  APP_ID: io.github.asafelobotomy.avmorningstar
+  BUNDLE: av-morning-star.flatpak
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - name: Install flatpak-builder and the test tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder xvfb xdotool x11-apps imagemagick dbus-x11
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Generate offline sources
+        run: if [ -x packaging/flatpak/prepare.sh ]; then packaging/flatpak/prepare.sh; fi
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .flatpak-builder
+          key: flatpak-${{ hashFiles('packaging/flatpak/**') }}-${{ github.sha }}
+          restore-keys: flatpak-${{ hashFiles('packaging/flatpak/**') }}-
+      - name: Build
+        run: |
+          dbus-run-session -- flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+            --ccache --force-clean --repo=repo build "packaging/flatpak/$APP_ID.yml"
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+            repo "$BUNDLE" "$APP_ID"
+      - name: Install the bundle and launch it
+        run: |
+          flatpak install --user -y --noninteractive --bundle "$BUNDLE"
+          dbus-run-session -- packaging/flatpak/smoke.sh "$APP_ID" shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: flatpak
+          path: |
+            ${{ env.BUNDLE }}
+            shots/
+          if-no-files-found: ignore
+      - name: Attach to the release
+        if: inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" "$BUNDLE" --clobber --repo "$GITHUB_REPOSITORY"

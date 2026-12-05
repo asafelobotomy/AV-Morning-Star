@@ -25,8 +25,11 @@ jobs:
     permissions:
       contents: write # create the tag and the release
       actions: write # start follow-up workflows
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - name: Tag the new version and publish its release
+        id: tag
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
@@ -56,6 +59,7 @@ jobs:
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "AV Morning Star v$version" --notes-file notes.md "${prerelease[@]}"
           echo "Released $tag." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   # The AUR package's files for this version (scripts/aur-files.sh): the PKGBUILD with the
   # version and the checksum of GitHub's archive of the tag filled in, and its .SRCINFO. They
@@ -78,3 +82,13 @@ jobs:
           path: aur/
           include-hidden-files: true
           if-no-files-found: ignore
+
+  # The Flatpak of this release (flatpak.yml), built, launch-tested and attached to it.
+  flatpak:
+    needs: tag
+    if: needs.tag.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/flatpak.yml
+    with:
+      tag: ${{ needs.tag.outputs.tag }}
