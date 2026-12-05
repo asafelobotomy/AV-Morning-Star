@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
 ### Added
 
 - An AppImage for any distribution: each release also gets `av-morning-star-x86_64.AppImage`, built on Arch with Python, PyQt6, yt-dlp and FFmpeg inside (the C library and loader too), so the one file runs on old and new distributions. CI builds it on every pull request, then launches it on Ubuntu and checks that it opens a window and follows a uQ theme change.
