@@ -11,3 +11,7 @@ files = ["scripts/check-loc.sh"]
 [uq-wheel]
 version = "1.0.0"
 files = ["themes/uq_wheel.py"]
+
+[uq-copy]
+version = "1.0.0"
+files = ["themes/uq_copy.py"]

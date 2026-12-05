@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QMessageBox
 
 from constants import drm_display_name, is_drm_host
 from extractors import is_youtube_url, platform_name_for_url
+from themes import uq_copy
 from threads import CookieScanThread, URLScraperThread
 
 from .cookie_errors import auth_help_message, parse_cookie_error
@@ -25,6 +26,8 @@ def _critical_plain(parent, title, message):
     box.setIcon(QMessageBox.Icon.Critical)
     box.setTextFormat(Qt.TextFormat.PlainText)
     box.setText(message)
+    box.addButton(QMessageBox.StandardButton.Ok)
+    uq_copy.qt_message_box(box)  # "Copy": the title and the whole error, the box stays open
     box.exec()
 
 

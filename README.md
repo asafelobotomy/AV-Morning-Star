@@ -253,4 +253,4 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for t
 
 > **Disclaimer:** This tool is for personal, lawful use only. Respect copyright law, website terms of service, and creator permissions. The authors are not responsible for misuse.
 
-<div align="center"><sub>AV Morning Star v0.5.2 · Linux x86_64</sub></div>
+<div align="center"><sub>AV Morning Star v0.5.3 · Linux x86_64</sub></div>
