@@ -1,0 +1,74 @@
+name: AppImage
+
+# Builds av-morning-star-x86_64.AppImage on Arch Linux (packaging/appimage/build.sh), then launches it
+# on Ubuntu with packaging/flatpak/smoke.sh: it must open a window under Xvfb and follow a uQ
+# theme swap, on a distribution other than the one it was built on. On a release
+# (tag-release.yml calls this with the tag) the AppImage is attached to it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to attach the AppImage to
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  APPIMAGE: av-morning-star-x86_64.AppImage
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - name: Build
+        run: packaging/appimage/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appimage
+          path: dist/${{ env.APPIMAGE }}
+
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: appimage
+      - name: Install the test tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool x11-apps imagemagick dbus-x11
+      - name: Launch it
+        run: |
+          chmod +x "$APPIMAGE"
+          ./"$APPIMAGE" --version
+          dbus-run-session -- packaging/flatpak/smoke.sh "./$APPIMAGE" shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: appimage-shots
+          path: shots/
+          if-no-files-found: ignore
+      - name: Attach to the release
+        if: inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" "$APPIMAGE" --clobber --repo "$GITHUB_REPOSITORY"

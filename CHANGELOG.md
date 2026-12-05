@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An AppImage for any distribution: each release also gets `av-morning-star-x86_64.AppImage`, built on Arch with Python, PyQt6, yt-dlp and FFmpeg inside (the C library and loader too), so the one file runs on old and new distributions. CI builds it on every pull request, then launches it on Ubuntu and checks that it opens a window and follows a uQ theme change.
 - A Flatpak for other distributions: each release gets `av-morning-star.flatpak`, built on Flathub's KDE runtime with PyQt6, yt-dlp and FFmpeg inside. CI builds it on every pull request, installs it and checks that it opens a window and follows a uQ theme change. The AUR package stays the way to install on Arch.
 - uq-theme 1.2.0: inside a Flatpak the app reads uQ's theme from the host's `~/.local/state/uq`.
 

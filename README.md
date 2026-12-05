@@ -110,6 +110,14 @@ flatpak run io.github.asafelobotomy.avmorningstar
 It can read your home folder (downloads, and browser cookies for signing in). It has no Deno or
 Node.js, so some YouTube formats may be missing. `packaging/flatpak/` holds the manifest.
 
+### Other distributions (AppImage)
+
+Each release also has `av-morning-star-x86_64.AppImage`: one file that runs on any x86_64
+distribution, built on Arch with Python, PyQt6, yt-dlp and FFmpeg inside. Make it executable and
+run it. It doesn't add itself to the app menu (an AppImage manager such as Gear Lever does that).
+`packaging/appimage/` holds the build; CI builds it on Arch and checks that it opens a window on
+Ubuntu.
+
 ### From Source
 
 ```bash

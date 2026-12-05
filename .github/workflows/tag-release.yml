@@ -92,3 +92,13 @@ jobs:
     uses: ./.github/workflows/flatpak.yml
     with:
       tag: ${{ needs.tag.outputs.tag }}
+
+  # The AppImage of this release (appimage.yml), built, launch-tested and attached to it.
+  appimage:
+    needs: tag
+    if: needs.tag.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/appimage.yml
+    with:
+      tag: ${{ needs.tag.outputs.tag }}
