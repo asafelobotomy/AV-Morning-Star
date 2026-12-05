@@ -1,13 +1,13 @@
 [project]
 name = "av-morning-star"
-version = "0.5.2"
+version = "0.5.3"
 requires-python = ">=3.11"
 
 [tool.ruff]
 line-length = 120
 target-version = "py311"
 # uQ's uq-theme, vendored unchanged (uq/native.toml; scripts/check-uq-native.sh)
-extend-exclude = ["themes/uq_theme.py", "themes/uq_wheel.py"]
+extend-exclude = ["themes/uq_theme.py", "themes/uq_wheel.py", "themes/uq_copy.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
