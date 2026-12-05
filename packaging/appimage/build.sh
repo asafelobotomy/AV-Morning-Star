@@ -9,7 +9,8 @@ cd "$(dirname "$0")/../.."
 here=packaging/appimage
 . "$here/app.conf"
 
-pacman -Syu --noconfirm --needed base-devel git wget curl file patchelf strace $PACKAGES
+pacman -Syu --noconfirm --needed base-devel git wget curl file patchelf strace xorg-server-xvfb \
+    $PACKAGES
 build_app
 
 QS_REV=0296afe2239405a2d944fa3e3486ac007637d4fa
