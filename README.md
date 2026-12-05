@@ -94,9 +94,21 @@ Click tags to compose the output filename. Supported tokens:
 yay -S av-morning-star
 ```
 
-The AUR is the only packaged install route. The package uses the system's Python, PyQt6,
-yt-dlp and FFmpeg. **Deno** or **Node.js** (optional dependencies) make YouTube downloads more
-reliable (proof-of-origin tokens).
+The package uses the system's Python, PyQt6, yt-dlp and FFmpeg. **Deno** or **Node.js**
+(optional dependencies) make YouTube downloads more reliable (proof-of-origin tokens).
+
+### Other distributions (Flatpak)
+
+Each release has `av-morning-star.flatpak`, built on Flathub's KDE runtime with PyQt6, yt-dlp
+and FFmpeg inside:
+
+```bash
+flatpak install --user av-morning-star.flatpak
+flatpak run io.github.asafelobotomy.avmorningstar
+```
+
+It can read your home folder (downloads, and browser cookies for signing in). It has no Deno or
+Node.js, so some YouTube formats may be missing. `packaging/flatpak/` holds the manifest.
 
 ### From Source
 

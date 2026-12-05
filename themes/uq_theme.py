@@ -1,4 +1,4 @@
-"""uq-theme 1.1.0
+"""uq-theme 1.2.0
 
 uQ's theme tokens ($XDG_STATE_HOME/uq/theme/tokens.json, written by uqd) for a Python app. Vendor
 this file unchanged (see uQ's native/uq-theme/README.md); it needs only the standard library.
@@ -19,7 +19,7 @@ import os
 import re
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 COLORS = ("bg", "surface", "surface_alt", "overlay", "text", "text_muted",
           "accent", "accent_text", "border", "success", "warning", "error")
@@ -30,11 +30,12 @@ _COLOR = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
 
 def tokens_path(override_var=None, env=None):
     """$<override_var> when set, else $XDG_STATE_HOME/uq/theme/tokens.json (absolute only), else
-    ~/.local/state/uq/theme/tokens.json; None without HOME."""
+    ~/.local/state/uq/theme/tokens.json (inside a Flatpak, $HOST_XDG_STATE_HOME's); None without HOME."""
     env = os.environ if env is None else env
     if override_var and env.get(override_var):
         return Path(env[override_var])
-    state = env.get("XDG_STATE_HOME", "")
+    # Inside a Flatpak ($FLATPAK_ID set) the host's folder, where uQ writes.
+    state = env.get("HOST_XDG_STATE_HOME" if env.get("FLATPAK_ID") else "XDG_STATE_HOME", "")
     if not os.path.isabs(state):
         home = env.get("HOME", "")
         if not home:

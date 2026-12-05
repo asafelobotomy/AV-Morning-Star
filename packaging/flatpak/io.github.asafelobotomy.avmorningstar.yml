@@ -1,0 +1,56 @@
+# AV Morning Star as a Flatpak, on the KDE runtime with Riverbank's PyQt base app (PyQt 6 on Qt
+# 6.11). Built in CI (.github/workflows/flatpak.yml) and attached to each release as
+# av-morning-star.flatpak. ffmpeg comes with the runtime. python3-deps.yaml is
+# requirements-lock.txt without PyQt6 (prepare.sh writes it again when the lock changes).
+# Not inside: deno/Node for YouTube's proof-of-origin tokens (yt-dlp works without them, with
+# fewer YouTube formats).
+app-id: io.github.asafelobotomy.avmorningstar
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+base: com.riverbankcomputing.PyQt.BaseApp
+base-version: '6.11'
+command: av-morning-star
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Downloads go to the folder you pick, and signing in to sites reads your browsers' cookies
+  # (Firefox, Chromium, Brave and the rest keep them under your home folder).
+  - --filesystem=home
+  # uQ's theme (tokens.json). The folder above theme/: uqd swaps theme/ on every change.
+  - --filesystem=~/.local/state/uq:ro
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
+modules:
+  - python3-deps.yaml
+
+  - name: av-morning-star
+    buildsystem: simple
+    build-commands:
+      - |
+        d=/app/share/av-morning-star
+        for f in main.py browser_utils.py dialogs.py settings.py single_instance.py threads.py ui_widgets.py av-morning-star.png \
+                 app_mixins/*.py constants/*.py extractors/*.py lyrics/*.py themes/*.py themes/*.qss; do
+          install -Dm644 "$f" "$d/$f"
+        done
+        python3 -m compileall -q -d "$d" "$d"
+        printf '#!/bin/sh\nexec python3 %s/main.py "$@"\n' "$d" > /app/bin/av-morning-star
+        chmod 755 /app/bin/av-morning-star
+      - |
+        id=io.github.asafelobotomy.avmorningstar
+        sed -e 's/^Exec=.*/Exec=av-morning-star/' -e "s/^Icon=.*/Icon=$id/" \
+          packaging/com.github.asafelobotomy.avmorningstar.desktop |
+          install -Dm644 /dev/stdin /app/share/applications/$id.desktop
+        sed -e "s/com\.github\.asafelobotomy\.avmorningstar\.desktop/$id.desktop/g" \
+            -e "s/<id>$id\.desktop<\/id>/<id>$id<\/id>/" \
+            -e 's/developer id="com.github.asafelobotomy"/developer id="io.github.asafelobotomy"/' \
+          packaging/com.github.asafelobotomy.avmorningstar.appdata.xml |
+          install -Dm644 /dev/stdin /app/share/metainfo/$id.metainfo.xml
+        install -Dm644 packaging/flatpak/$id.png /app/share/icons/hicolor/256x256/apps/$id.png
+        install -Dm644 LICENSE /app/share/licenses/$id/LICENSE
+    sources:
+      - type: dir
+        path: ../..
