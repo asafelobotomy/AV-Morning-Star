@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.3" date="2026-12-05">
+      <description><p>Errors, codes and ids have a Copy to clipboard icon beside them that copies exactly what they say (uQ's uq-copy kit).</p></description>
+    </release>
     <release version="0.5.2" date="2026-12-04">
       <description>
         <p>av-morning-star answers --version and --help on the terminal without a display.</p>

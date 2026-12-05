@@ -5,6 +5,7 @@ import os
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMessageBox
 
+from themes import uq_copy
 from threads import DownloadThread
 
 from .download_settings import collect_download_settings, resolve_output_path, validate_output_path
@@ -21,6 +22,9 @@ def _plain_message(parent, icon, title, message):
     box.setIcon(icon)
     box.setTextFormat(Qt.TextFormat.PlainText)
     box.setText(message)
+    if icon in (QMessageBox.Icon.Critical, QMessageBox.Icon.Warning):
+        box.addButton(QMessageBox.StandardButton.Ok)
+        uq_copy.qt_message_box(box)  # "Copy": the title and the whole error, the box stays open
     box.exec()
 
 

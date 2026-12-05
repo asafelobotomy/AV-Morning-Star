@@ -18,6 +18,7 @@ from constants import (
     GROUP_PROGRESS,
     STATUS_READY,
 )
+from themes import uq_copy
 
 from .ui_option_panels import build_audio_options, build_video_options
 
@@ -79,7 +80,12 @@ class UIOptionsMixin:
         self.progress_bar = QProgressBar()
         progress_layout.addWidget(self.progress_bar)
         self.status_label = QLabel(STATUS_READY)
-        progress_layout.addWidget(self.status_label)
+        status_row = QHBoxLayout()
+        status_row.addWidget(self.status_label, 1)
+        # "Error fetching videos", "Download failed": uQ's "Copy to clipboard" button (uq-copy).
+        self.status_copy = uq_copy.qt_follow(self.status_label)
+        status_row.addWidget(self.status_copy)
+        progress_layout.addLayout(status_row)
         progress_group.setLayout(progress_layout)
         main_layout.addWidget(progress_group)
         self.statusBar().showMessage(STATUS_READY)
