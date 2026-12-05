@@ -2,7 +2,8 @@
 # Launch test for the Flatpak build: run the installed app under X (Xvfb when there is no
 # display), with a uQ theme in ~/.local/state/uq/theme, and check that it opens a window, that
 # it is still running after uqd-style theme swaps, and save a screenshot of each theme.
-# Usage: smoke.sh APP_ID OUT_DIR [-- app args]. Needs flatpak, xdotool, xwd and ImageMagick.
+# Usage: smoke.sh APP_ID|./App.AppImage OUT_DIR [-- app args]. An AppImage (any program file)
+# runs as it is; an app ID through flatpak. Needs xdotool, xwd and ImageMagick.
 set -eu
 app=$1 out=$2; shift 2; [ "${1:-}" = "--" ] && shift
 here=$(cd "$(dirname "$0")" && pwd)
@@ -21,15 +22,20 @@ put_theme() { # like uqd: fill a staging folder, then rename it over theme/
 }
 had_uq=0; [ -e "$uq" ] && had_uq=1
 put_theme dark
-flatpak run "$app" "$@" >"$out/run.log" 2>&1 & pid=$!
+if [ -f "$app" ]; then
+    APPIMAGE_EXTRACT_AND_RUN=1 setsid "$app" "$@" >"$out/run.log" 2>&1 & pid=$!
+else
+    flatpak run "$app" "$@" >"$out/run.log" 2>&1 & pid=$!
+fi
 cleanup() {
-    flatpak kill "$app" 2>/dev/null || true; kill "${xvfb:-}" 2>/dev/null || true
+    if [ -f "$app" ]; then kill -- "-$pid" 2>/dev/null || true; else flatpak kill "$app" 2>/dev/null || true; fi
+    kill "${xvfb:-}" 2>/dev/null || true
     [ "$had_uq" = 1 ] || rm -rf "$uq"
 }
 trap cleanup EXIT
 win=
 for _ in $(seq 60); do
-    win=$(xdotool search --onlyvisible --pid "$(pgrep -f -n "bwrap.*$app" || echo 0)" 2>/dev/null | head -n1 || true)
+    [ -f "$app" ] || win=$(xdotool search --onlyvisible --pid "$(pgrep -f -n "bwrap.*$app" || echo 0)" 2>/dev/null | head -n1 || true)
     [ -n "$win" ] || win=$(xdotool search --onlyvisible --name . 2>/dev/null | head -n1 || true)
     [ -n "$win" ] && break
     kill -0 "$pid" 2>/dev/null || { echo "smoke: $app exited early"; cat "$out/run.log"; exit 1; }
