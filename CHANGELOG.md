@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-06
+
+### Added
+
+- Downloads show in hauler's list ("AV Morning Star via yt-dlp") with their progress, when hauler 0.6.0 or newer is running and its "downloads from other apps" setting is on. Pause in hauler pauses the download here until Resume; Remove in hauler skips that video and the rest of the batch carries on. yt-dlp still does the downloading. Without hauler nothing changes.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added

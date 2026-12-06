@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.7.0" date="2026-12-06">
+      <description><p>Downloads show in hauler's list with their progress, and pause, resume and remove there work here too.</p></description>
+    </release>
     <release version="0.6.0" date="2026-12-05">
       <description><p>Builds for other distributions: a Flatpak and an AppImage attached to each release, both launch-tested in CI and following uQ's theme.</p></description>
     </release>

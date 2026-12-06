@@ -32,7 +32,7 @@ modules:
     build-commands:
       - |
         d=/app/share/av-morning-star
-        for f in main.py browser_utils.py dialogs.py settings.py single_instance.py threads.py ui_widgets.py av-morning-star.png \
+        for f in main.py browser_utils.py dialogs.py settings.py single_instance.py hauler_track.py threads.py ui_widgets.py av-morning-star.png \
                  app_mixins/*.py constants/*.py extractors/*.py lyrics/*.py themes/*.py themes/*.qss; do
           install -Dm644 "$f" "$d/$f"
         done

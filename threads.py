@@ -8,6 +8,7 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor
+from hauler_track import HaulerTrack, RemovedInHauler, follow
 from lyrics import embed_lyrics, fetch_lyrics, is_music_track, save_lrc_file
 
 
@@ -117,10 +118,14 @@ class DownloadThread(QThread):
         self.denoise_video_audio = denoise_video_audio
         self.fetch_lyrics_flag = fetch_lyrics_flag
         self.save_lrc = save_lrc
+        # This download as hauler lists it (None when hauler isn't there).
+        self._hauler = None
 
     def progress_hook(self, d):
         if self.isInterruptionRequested():
             raise Exception("Download cancelled")
+        follow(self._hauler, d, self.isInterruptionRequested,
+               lambda: self.progress.emit('Paused in hauler', 0))
 
         if d['status'] == 'downloading':
             percent = 0
@@ -152,6 +157,11 @@ class DownloadThread(QThread):
 
         elif d['status'] == 'finished':
             self.progress.emit('Post-processing...', 100)
+
+    def _close_hauler(self) -> None:
+        if self._hauler is not None:
+            self._hauler.close()
+            self._hauler = None
 
     def _get_filepath(self, info: dict) -> str | None:
         """Return the final post-processed file path from a yt-dlp info dict."""
@@ -226,9 +236,11 @@ class DownloadThread(QThread):
     def run(self):
         successful = 0
         failed = 0
+        removed = 0
         failed_urls = []
 
         for idx, url in enumerate(self.urls, 1):
+            self._close_hauler()
             if self.isInterruptionRequested():
                 break
             try:
@@ -259,8 +271,16 @@ class DownloadThread(QThread):
 
                 self.progress.emit(f'Downloading {idx}/{len(self.urls)}...', 0)
 
-                with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                    info = ydl.extract_info(url, download=True)
+                self._hauler = HaulerTrack(url, self.output_path)
+                try:
+                    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                        info = ydl.extract_info(url, download=True)
+                except yt_dlp.utils.DownloadError as e:
+                    # yt-dlp wraps what the hook raised.
+                    if isinstance(getattr(e, 'exc_info', [None, None])[1], RemovedInHauler):
+                        raise RemovedInHauler() from e
+                    raise
+                self._hauler.report('completed', force=True)
 
                 if self.format_type == 'audio' and info:
                     filepath = self._get_filepath(info)
@@ -275,14 +295,21 @@ class DownloadThread(QThread):
 
                 successful += 1
 
+            except RemovedInHauler:
+                removed += 1
+                self.progress.emit(f'Removed in hauler {idx}/{len(self.urls)}, continuing...', 0)
+                continue
             except Exception as e:
                 if self.isInterruptionRequested():
                     break
+                if self._hauler is not None:
+                    self._hauler.report('failed', error=str(e)[:300], force=True)
                 failed += 1
                 failed_urls.append((url, str(e)))
                 self.progress.emit(f'Failed {idx}/{len(self.urls)}, continuing...', 0)
                 continue
 
+        self._close_hauler()
         if self.isInterruptionRequested():
             self.finished.emit(
                 f"Download cancelled. "
@@ -291,7 +318,12 @@ class DownloadThread(QThread):
             )
             return
 
-        if failed == 0:
+        if removed and failed == 0:
+            self.finished.emit(
+                f"{successful} downloaded, {removed} removed in hauler." if successful
+                else "Removed in hauler."
+            )
+        elif failed == 0:
             self.finished.emit(f"All {successful} downloads completed successfully!")
         elif successful == 0:
             error_msg = f"All {failed} downloads failed.\n\nErrors:\n"
