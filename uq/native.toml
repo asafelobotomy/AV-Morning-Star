@@ -15,3 +15,7 @@ files = ["themes/uq_wheel.py"]
 [uq-copy]
 version = "1.0.0"
 files = ["themes/uq_copy.py"]
+
+[uq-aur]
+version = "1.0.0"
+files = ["scripts/aur-files.sh"]
