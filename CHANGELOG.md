@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Contributor files: CONTRIBUTING, a code of conduct, CODEOWNERS, pull request and bug report templates, .editorconfig and .gitattributes. CI jobs have time limits, and a new push to a pull request cancels its older runs.
+
 ## [0.7.0] - 2026-12-06
 
 ### Added

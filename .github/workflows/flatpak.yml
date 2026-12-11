@@ -19,6 +19,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: flatpak-${{ inputs.tag || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   APP_ID: io.github.asafelobotomy.avmorningstar
   BUNDLE: av-morning-star.flatpak
@@ -26,6 +30,7 @@ env:
 jobs:
   flatpak:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:

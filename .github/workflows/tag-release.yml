@@ -22,6 +22,7 @@ concurrency:
 jobs:
   tag:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write # create the tag and the release
       actions: write # start follow-up workflows
@@ -67,6 +68,7 @@ jobs:
   aur:
     needs: tag
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container: archlinux:base-devel
     permissions:
       contents: read
