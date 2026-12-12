@@ -8,6 +8,7 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor
+from ffmpeg_progress import FfmpegProgress
 from hauler_track import HaulerTrack, RemovedInHauler, follow
 from lyrics import embed_lyrics, fetch_lyrics, is_music_track, save_lrc_file
 
@@ -234,6 +235,14 @@ class DownloadThread(QThread):
             save_lrc_file(audio_filepath, synced)
 
     def run(self):
+        # Progress and time left for the FFmpeg filter pass, which can take hours.
+        filter_pass = FfmpegProgress(self.progress.emit, self.isInterruptionRequested)
+        try:
+            self._download_all(filter_pass)
+        finally:
+            filter_pass.close()
+
+    def _download_all(self, filter_pass):
         successful = 0
         failed = 0
         removed = 0
@@ -268,6 +277,8 @@ class DownloadThread(QThread):
                 )
 
                 ydl_opts['progress_hooks'] = [self.progress_hook]
+                filter_pass.add_args(ydl_opts)
+                ydl_opts['postprocessor_hooks'] = [filter_pass.hook]
 
                 self.progress.emit(f'Downloading {idx}/{len(self.urls)}...', 0)
 

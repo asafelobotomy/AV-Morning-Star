@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.8.0" date="2026-12-12">
+      <description><p>Video and audio filters show their progress and the time left, Cancel stops them, and video re-encodes take about half as long.</p></description>
+    </release>
     <release version="0.7.0" date="2026-12-06">
       <description><p>Downloads show in hauler's list with their progress, and pause, resume and remove there work here too.</p></description>
     </release>
