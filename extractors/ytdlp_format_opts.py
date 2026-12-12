@@ -68,13 +68,17 @@ def build_video_opts(
     # unnecessary generation loss (lossy → encode → lossy).
     if video_filters:
         if container_lower == 'webm':
-            video_codec_args = ['-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0']
+            video_codec_args = [
+                '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0',
+                '-deadline', 'good', '-cpu-used', '4', '-row-mt', '1',
+            ]
         elif container_lower == 'avi':
             video_codec_args = ['-c:v', 'mpeg4', '-q:v', '3']
         elif container_lower == 'flv':
             video_codec_args = ['-c:v', 'flv1', '-q:v', '3']
         else:  # mp4, mkv, mov
-            video_codec_args = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '22']
+            # 'faster' takes about half the time of 'medium' at a similar size.
+            video_codec_args = ['-c:v', 'libx264', '-preset', 'faster', '-crf', '22']
     else:
         video_codec_args = ['-c:v', 'copy']
 

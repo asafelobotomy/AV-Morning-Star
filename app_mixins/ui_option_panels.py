@@ -35,16 +35,17 @@ def build_video_options(app, options_layout):
     app.video_denoise_checkbox.setToolTip(
         "Remove video noise/grain using hqdn3d 3D temporal denoiser.\n"
         "Uses balanced settings (4:3:6:4.5) for quality preservation.\n"
-        "Best for: grainy footage, low-light recordings"
+        "Best for: grainy footage, low-light recordings\n"
+        "Re-encodes the whole video, so it adds processing time after the download."
     )
     video_enhance_layout.addWidget(app.video_denoise_checkbox)
 
     app.video_stabilize_checkbox = QCheckBox("Stabilize Video")
     app.video_stabilize_checkbox.setToolTip(
-        "Reduce camera shake using deshake filter (single-pass).\n"
-        "Uses 32px search range with edge mirroring.\n"
-        "Best for: mild handheld shake; severe shake may need vidstab.\n"
-        "Note: May add processing time"
+        "Reduce camera shake using FFmpeg's deshake filter.\n"
+        "Best for: mild handheld shake. Not useful for animation or tripod footage.\n"
+        "Slow: it uses one CPU core, so a 1080p video takes about twice\n"
+        "its own length to process (a 1-hour film takes about 2 hours)."
     )
     video_enhance_layout.addWidget(app.video_stabilize_checkbox)
 

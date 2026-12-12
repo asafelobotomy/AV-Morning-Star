@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-12
+
+### Added
+
+- The filter pass after a download (denoise, stabilize, sharpen, normalize) shows its progress and the time left, such as "Applying filters: 14% · about 1 h 55 min left", instead of sitting at "Post-processing... 100%" until it ends. A long film with these filters can take hours.
+- Cancel works during the filter pass: it stops FFmpeg and removes the half-written file. The downloaded video stays as it was.
+
 ### Changed
 
+- Video filters re-encode about twice as fast: x264 uses the "faster" preset instead of "medium" (similar size at CRF 22), and WebM's VP9 uses row multithreading with cpu-used 4.
+- The Stabilize Video and Denoise Video tooltips say how slow they are. Stabilize uses FFmpeg's deshake, which runs on one CPU core: a 1080p video takes about twice its own length.
+- CI installs FFmpeg so the filter pass tests run against a real FFmpeg and yt-dlp.
 - Contributor files: CONTRIBUTING, a code of conduct, CODEOWNERS, pull request and bug report templates, .editorconfig and .gitattributes. CI jobs have time limits, and a new push to a pull request cancels its older runs.
 
 ## [0.7.0] - 2026-12-06
