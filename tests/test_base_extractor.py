@@ -32,11 +32,23 @@ from extractors.base import (
     VIDEO_SHARPEN_FILTER,
     BaseExtractor,
 )
+from extractors.ffmpeg_filters import FILTER_PASS_KEY
 from extractors.ytdlp_format_opts import build_audio_opts, build_video_opts
 
 # ---------------------------------------------------------------------------
 # PodcastPageExtractor — _is_audio_url
 # ---------------------------------------------------------------------------
+
+
+def _video_pass_args(opts):
+    """The filter and codec arguments of a video download, from either pass."""
+    spec = opts.get(FILTER_PASS_KEY)
+    if spec is None:
+        return opts.get("postprocessor_args", {}).get("copystream", [])
+    args = ["-vf", spec["video_filters"]]
+    if spec["audio_filters"]:
+        args += ["-af", spec["audio_filters"]]
+    return [*args, *spec["video_codec_args"], *spec["audio_codec_args"]]
 
 class TestBaseExtractorOptions(unittest.TestCase):
     """BaseExtractor builds correct yt-dlp option dicts."""
@@ -75,8 +87,7 @@ class TestBaseExtractorOptions(unittest.TestCase):
     # --- Video filter chains ---
 
     def _get_video_postprocessor_args(self, **kwargs):
-        opts = build_video_opts("1080p", **kwargs)
-        return opts.get("postprocessor_args", {}).get("copystream", [])
+        return _video_pass_args(build_video_opts("1080p", **kwargs))
 
     def test_video_denoise_filter_in_vf_chain(self):
         args = self._get_video_postprocessor_args(denoise_video=True)
@@ -103,24 +114,30 @@ class TestBaseExtractorOptions(unittest.TestCase):
 
     def test_filters_use_copystream_not_videoconvertor(self):
         """FFmpegVideoConvertor skips same-container files, so filters would never run."""
-        opts = build_video_opts("1080p", denoise_video=True)
+        opts = build_video_opts("1080p", normalize_video_audio=True)
         keys = [pp["key"] for pp in opts["postprocessors"]]
         self.assertIn("FFmpegCopyStream", keys)
         self.assertNotIn("FFmpegVideoConvertor", keys)
 
+    def test_video_filters_run_in_the_parallel_pass(self):
+        """Video filters go to filter_pass.py (added by the download thread), not CopyStream."""
+        opts = build_video_opts("1080p", denoise_video=True)
+        self.assertIn(FILTER_PASS_KEY, opts)
+        self.assertNotIn("FFmpegCopyStream", [pp["key"] for pp in opts["postprocessors"]])
+
     def test_subtitle_embed_survives_video_filters(self):
-        """Subtitle embedding and filter postprocessors must both be present."""
+        """Subtitle embedding stays, and the filter plan rides along for the download thread."""
         opts = self.extractor.get_download_opts(
             "/tmp", "%(title)s.%(ext)s", "video", download_subs=True, denoise_video=True,
         )
         keys = [pp["key"] for pp in opts["postprocessors"]]
-        self.assertEqual(keys, ["FFmpegEmbedSubtitle", "FFmpegCopyStream"])
+        self.assertEqual(keys, ["FFmpegEmbedSubtitle"])
+        self.assertIn(FILTER_PASS_KEY, opts)
 
     # --- Codec stream copy when only one stream has a filter ---
 
     def _get_video_convertor_args(self, **kwargs):
-        opts = build_video_opts("1080p", **kwargs)
-        return opts.get("postprocessor_args", {}).get("copystream", [])
+        return _video_pass_args(build_video_opts("1080p", **kwargs))
 
     def test_video_only_filter_copies_audio_stream(self):
         """When only a video filter is active the audio stream must be copied."""

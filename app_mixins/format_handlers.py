@@ -55,13 +55,14 @@ class FormatHandlersMixin:
             self.video_denoise_checkbox: (
                 "Remove video noise/grain using hqdn3d 3D temporal denoiser.\n"
                 "Uses balanced settings (4:3:6:4.5) for quality preservation.\n"
-                "Best for: grainy footage, low-light recordings"
+                "Best for: grainy footage, low-light recordings\n"
+                "Re-encodes the whole video, so it adds processing time after the download."
             ),
             self.video_stabilize_checkbox: (
-                "Reduce camera shake using deshake filter (single-pass).\n"
-                "Uses 32px search range with edge mirroring.\n"
-                "Best for: mild handheld shake; severe shake may need vidstab.\n"
-                "Note: May add processing time"
+                "Reduce camera shake using FFmpeg's deshake filter.\n"
+                "Best for: mild handheld shake. Not useful for animation or tripod footage.\n"
+                "The video is split across all CPU cores, so on an 8-core PC a 1080p video\n"
+                "takes roughly a third to half of its own length to process."
             ),
             self.video_sharpen_checkbox: (
                 "Enhance video sharpness using unsharp mask filter.\n"

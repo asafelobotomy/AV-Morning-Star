@@ -8,7 +8,9 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor
+from extractors.ffmpeg_filters import FILTER_PASS_KEY
 from ffmpeg_progress import FfmpegProgress
+from filter_pass import make_postprocessor
 from hauler_track import HaulerTrack, RemovedInHauler, follow
 from lyrics import embed_lyrics, fetch_lyrics, is_music_track, save_lrc_file
 
@@ -277,6 +279,7 @@ class DownloadThread(QThread):
                 )
 
                 ydl_opts['progress_hooks'] = [self.progress_hook]
+                video_filters = ydl_opts.pop(FILTER_PASS_KEY, None)
                 filter_pass.add_args(ydl_opts)
                 ydl_opts['postprocessor_hooks'] = [filter_pass.hook]
 
@@ -285,6 +288,10 @@ class DownloadThread(QThread):
                 self._hauler = HaulerTrack(url, self.output_path)
                 try:
                     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                        if video_filters:
+                            pp = make_postprocessor(
+                                video_filters, self.progress.emit, self.isInterruptionRequested)
+                            ydl.add_post_processor(pp(ydl), when='post_process')
                         info = ydl.extract_info(url, download=True)
                 except yt_dlp.utils.DownloadError as e:
                     # yt-dlp wraps what the hook raised.

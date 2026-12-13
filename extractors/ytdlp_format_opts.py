@@ -4,6 +4,9 @@ from .ffmpeg_filters import (
     AUDIO_DENOISE_FILTER,
     AUDIO_DYNAUDNORM_FILTER,
     AUDIO_LOUDNORM_FILTER,
+    DENOISE_PREROLL,
+    FILTER_PASS_KEY,
+    STABILIZE_PREROLL,
     VIDEO_DENOISE_FILTER,
     VIDEO_SHARPEN_FILTER,
 )
@@ -92,19 +95,26 @@ def build_video_opts(
     else:
         audio_codec_args = ['-c:a', 'copy']
 
-    # FFmpegVideoConvertor skips files already in the target container (which is
-    # always the case after merge_output_format), so the filters would never run.
-    # FFmpegCopyStream always re-runs ffmpeg in place; our per-stream codec args
-    # come after its "-c copy" and therefore override it where needed.
+    if video_filters:
+        # The download thread runs these in parallel chunks (filter_pass.py): deshake
+        # uses one core, so a single FFmpeg pass left the others idle.
+        opts[FILTER_PASS_KEY] = {
+            'video_filters': ','.join(video_filters),
+            'audio_filters': ','.join(audio_filters),
+            'video_codec_args': video_codec_args,
+            'audio_codec_args': audio_codec_args,
+            'preroll': (STABILIZE_PREROLL if stabilize_video
+                        else DENOISE_PREROLL if denoise_video else 0.0),
+        }
+        return opts
+
+    # Audio filters only: FFmpegVideoConvertor skips files already in the target
+    # container (always the case after merge_output_format), so the filters would
+    # never run. FFmpegCopyStream always re-runs ffmpeg in place; our per-stream
+    # codec args come after its "-c copy" and therefore override it where needed.
     opts['postprocessors'].append({'key': 'FFmpegCopyStream'})
 
-    ffmpeg_args = []
-    if video_filters:
-        ffmpeg_args.extend(['-vf', ','.join(video_filters)])
-    if audio_filters:
-        ffmpeg_args.extend(['-af', ','.join(audio_filters)])
-    ffmpeg_args.extend(video_codec_args)
-    ffmpeg_args.extend(audio_codec_args)
+    ffmpeg_args = ['-af', ','.join(audio_filters), *video_codec_args, *audio_codec_args]
 
     opts['postprocessor_args'] = {'copystream': ffmpeg_args}
     return opts

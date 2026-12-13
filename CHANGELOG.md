@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-13
+
+### Changed
+
+- Video filters (Denoise, Stabilize, Sharpen) run on all CPU cores. The video is split into chunks of whole frames that are filtered and encoded side by side, then joined without another encode. FFmpeg's deshake uses one core, so before this a 1080p film with Stabilize took about twice its length while the other cores sat idle. On a 4-core test machine a 150 s clip with all filters went from 160 s to 93 s; the gain grows with the number of cores (up to 8 chunks at once).
+- Each chunk starts a few seconds early (8 s with Stabilize, 1 s with Denoise) so the filters settle before the frames that are kept. The joins match a single pass: every frame is kept once, frame timing stays even, and frames at the joins differ from a single pass no more than any two encodes do (40+ dB PSNR).
+- Audio filters (Normalize, audio Denoise) run once over the whole track, at the same time as the video chunks. Audio-only filters on a video keep the old single pass, which is already fast.
+- FLV and AVI files, videos under two minutes, and one-core machines run as one pass, as before.
+- The Stabilize Video tooltip says how long it takes now.
+
 ## [0.8.0] - 2026-12-12
 
 ### Added
