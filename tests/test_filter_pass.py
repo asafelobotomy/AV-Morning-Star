@@ -177,11 +177,13 @@ class RealRunTests(unittest.TestCase):
 
     def test_cancel_stops_ffmpeg_and_leaves_the_file(self):
         src = os.path.join(self.dir, 'clip.mp4')
-        _make_clip(src, 30)
+        _make_clip(src, 60)
         size = os.path.getsize(src)
         spec = dict(self.spec, video_filters='deshake,' + self.spec['video_filters'])
+        # Cancel at the first check, a tenth of a second after the chunks start: a timer raced
+        # fast CI runners, which finished the whole clip before it fired.
         stop = threading.Event()
-        threading.Timer(1.5, stop.set).start()
+        stop.set()
         old = filter_pass.POLL_SECONDS
         filter_pass.POLL_SECONDS = 0.1
         self.addCleanup(setattr, filter_pass, 'POLL_SECONDS', old)
