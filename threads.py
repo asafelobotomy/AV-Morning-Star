@@ -6,6 +6,7 @@ from pathlib import Path
 import yt_dlp
 from PyQt6.QtCore import QThread, pyqtSignal
 
+from background_priority import lower_this_thread
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor
 from extractors.ffmpeg_filters import FILTER_PASS_KEY
@@ -237,6 +238,8 @@ class DownloadThread(QThread):
             save_lrc_file(audio_filepath, synced)
 
     def run(self):
+        # This thread and every FFmpeg it starts run at background priority; the window doesn't.
+        lower_this_thread()
         # Progress and time left for the FFmpeg filter pass, which can take hours.
         filter_pass = FfmpegProgress(self.progress.emit, self.isInterruptionRequested)
         try:

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-13
+
+### Changed
+
+- Downloads and every FFmpeg pass they start (merges, re-encodes, the filter pass) run at background priority: nice 10 and the lowest best-effort IO level. A long Stabilize pass no longer competes with the desktop or a game, and the window itself keeps its normal priority. scdr, uQ's priority daemon, keeps it that way. `AVMS_LOW_PRIORITY=0` turns it off.
+
 ## [0.9.0] - 2026-12-13
 
 ### Changed

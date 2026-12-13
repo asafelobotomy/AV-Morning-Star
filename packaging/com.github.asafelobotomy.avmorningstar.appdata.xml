@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.1" date="2026-12-13">
+      <description><p>Downloads and their FFmpeg work run at background priority, so the desktop stays smooth during long filter passes.</p></description>
+    </release>
     <release version="0.9.0" date="2026-12-13">
       <description><p>Video filters (denoise, stabilize, sharpen) run on all CPU cores at once, so the clean-up after a download takes a fraction of the time.</p></description>
     </release>
