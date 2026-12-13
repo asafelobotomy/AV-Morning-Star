@@ -44,8 +44,8 @@ def build_video_options(app, options_layout):
     app.video_stabilize_checkbox.setToolTip(
         "Reduce camera shake using FFmpeg's deshake filter.\n"
         "Best for: mild handheld shake. Not useful for animation or tripod footage.\n"
-        "Slow: it uses one CPU core, so a 1080p video takes about twice\n"
-        "its own length to process (a 1-hour film takes about 2 hours)."
+        "The video is split across all CPU cores, so on an 8-core PC a 1080p video\n"
+        "takes roughly a third to half of its own length to process."
     )
     video_enhance_layout.addWidget(app.video_stabilize_checkbox)
 
