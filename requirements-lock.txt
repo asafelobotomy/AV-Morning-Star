@@ -17,4 +17,4 @@ soupsieve==4.1.4
 syncedlyrics==1.0.1
 typing_extensions==4.16.0
 urllib3==2.8.0
-yt-dlp==2026.11.23
+yt-dlp==2026.12.6
