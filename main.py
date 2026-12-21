@@ -13,7 +13,6 @@ from constants import (
     APP_VERSION,
     DEFAULT_FILENAME_TAGS,
     ICON_FILENAME,
-    ICON_SPLASH_SIZE,
     MODE_BASIC,
 )
 from settings import load_browser_preference, load_output_path, load_theme
@@ -27,9 +26,9 @@ if os.path.exists(deno_path) and deno_path not in os.environ.get('PATH', ''):
     os.environ['PATH'] = f"{deno_path}:{os.environ.get('PATH', '')}"
     os.environ['DENO_INSTALL'] = os.path.expanduser('~/.deno')
 
-from PyQt6.QtCore import Qt, QTimer  # noqa: E402
-from PyQt6.QtGui import QIcon, QPixmap  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QMainWindow, QSplashScreen  # noqa: E402
+from PyQt6.QtCore import Qt  # noqa: E402
+from PyQt6.QtGui import QIcon  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMainWindow  # noqa: E402
 
 import single_instance  # noqa: E402
 from app_mixins import (  # noqa: E402
@@ -43,7 +42,6 @@ from app_mixins import (  # noqa: E402
     WindowLifecycleMixin,
 )
 from themes.uq_wheel import guard_widgets  # noqa: E402
-from ui_widgets import make_circular_pixmap  # noqa: E402
 
 
 class MediaDownloaderApp(
@@ -136,24 +134,11 @@ def main():
     if os.path.exists(icon_path):
         app.setWindowIcon(QIcon(icon_path))
 
-    if os.path.exists(icon_path):
-        splash_pix = QPixmap(icon_path)
-        scaled_splash = splash_pix.scaled(
-            ICON_SPLASH_SIZE, ICON_SPLASH_SIZE,
-            Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
-        )
-        splash = QSplashScreen(make_circular_pixmap(scaled_splash), Qt.WindowType.WindowStaysOnTopHint)
-        splash.show()
-        app.processEvents()
-
-        window = MediaDownloaderApp()
-        windows.append(window)
-        QTimer.singleShot(1500, splash.close)
-        QTimer.singleShot(1500, window.show)
-    else:
-        window = MediaDownloaderApp()
-        windows.append(window)
-        window.show()
+    # No splash screen: the window takes a tenth of a second to build, and Qt waits up to a second
+    # for a splash to appear on Wayland.
+    window = MediaDownloaderApp()
+    windows.append(window)
+    window.show()
 
     sys.exit(app.exec())
 

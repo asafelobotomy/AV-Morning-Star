@@ -77,7 +77,7 @@ def claim(app, get_window):
 
     def show():
         window = get_window()
-        if window is None:  # still on the splash screen; it shows the window itself
+        if window is None:  # still being built; it shows itself
             return
         if window.isMinimized():
             window.showNormal()
