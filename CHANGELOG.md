@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-21
+
+### Changed
+
+- The window opens in about half a second instead of three. The splash screen is gone: it took longer to show than the window takes to build, then hid it for another second and a half.
+
 ## [0.9.1] - 2026-12-13
 
 ### Changed

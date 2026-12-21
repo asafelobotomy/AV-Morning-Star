@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.2" date="2026-12-21">
+      <description><p>The window opens straight away, without a splash screen in front of it.</p></description>
+    </release>
     <release version="0.9.1" date="2026-12-13">
       <description><p>Downloads and their FFmpeg work run at background priority, so the desktop stays smooth during long filter passes.</p></description>
     </release>
