@@ -75,6 +75,18 @@ def _make_app_stub(tags, format_text='Video'):
 class TestThemes(unittest.TestCase):
     """themes.py must provide complete, consistent theme definitions."""
 
+    def test_scroll_bars_are_thin_and_stay_in_every_theme(self):
+        for name in ("dark", "light"):
+            qss = _themes.resolve_theme(name)["stylesheet"]
+            self.assertIn("QScrollBar:vertical { width: 8px; }", qss)
+            self.assertNotIn("QScrollBar::handle { background: transparent", qss)
+
+    def test_scroll_bars_follow_uq(self):
+        qss = _themes.scroll_bar_qss("#888888", "#4a9eff", size=11, hide=True)
+        self.assertIn("QScrollBar:vertical { width: 15px; }", qss)
+        self.assertIn("QScrollBar::handle { background: transparent", qss)
+        self.assertIn("QScrollBar::handle:hover { background: #888888; }", qss)
+
     def test_both_themes_present(self):
         self.assertIn("dark", _themes.THEMES)
         self.assertIn("light", _themes.THEMES)
@@ -156,7 +168,7 @@ class TestUqTheme(unittest.TestCase):
             old = os.environ.get("XDG_STATE_HOME")
             os.environ["XDG_STATE_HOME"] = d
             try:
-                self.assertIs(_themes.resolve_theme("uq"), _themes.DARK)
+                self.assertIs(_themes.resolve_theme("uq")["vars"], _themes.DARK["vars"])
             finally:
                 if old is None:
                     del os.environ["XDG_STATE_HOME"]

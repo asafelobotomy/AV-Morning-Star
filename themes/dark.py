@@ -19,6 +19,7 @@ DARK_VARS = {
     "notice_bg":          "#2a2a2a",
     "notice_border":      "#664400",
     "scroll_bg":          "#1e1e1e",
+    "scroll_ink":         "#8a8a8a",
 }
 
 DARK = {"vars": DARK_VARS, "stylesheet": load_qss("dark.qss")}

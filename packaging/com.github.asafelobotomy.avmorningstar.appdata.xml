@@ -17,6 +17,9 @@
   <url type="bugtracker">https://github.com/asafelobotomy/AV-Morning-Star/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.10.2" date="2026-12-22">
+      <description><p>Scroll bars are thin and stay in sight while there is more to scroll to, and follow uQ's settings for them.</p></description>
+    </release>
     <release version="0.10.1" date="2026-12-22">
       <description><p>Every problem the app reports in uQ comes with a way to fix it, and a crash record can be read only by you.</p></description>
     </release>

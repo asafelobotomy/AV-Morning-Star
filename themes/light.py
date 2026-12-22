@@ -19,6 +19,7 @@ LIGHT_VARS = {
     "notice_bg":          "#fff3e0",
     "notice_border":      "#ffcc80",
     "scroll_bg":          "#f0f0f0",
+    "scroll_ink":         "#868686",
 }
 
 LIGHT = {"vars": LIGHT_VARS, "stylesheet": load_qss("light.qss")}

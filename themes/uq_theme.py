@@ -1,4 +1,4 @@
-"""uq-theme 1.3.0
+"""uq-theme 1.4.0
 
 uQ's theme tokens ($XDG_STATE_HOME/uq/theme/tokens.json, written by uqd) for a Python app. Vendor
 this file unchanged (see uQ's native/uq-theme/README.md); it needs only the standard library.
@@ -7,7 +7,7 @@ load() gives the tokens as one dict, the same shape uq_theme.rs and uqtheme.h gi
 
     {present, name, variant, colors{bg, surface, ...}, radius, gapIn, gapOut, borderWidth,
      fontUi, fontMono, fontSize, iconTheme, motion{fast, base, slow, reduce},
-     highlightChanged}
+     highlightChanged, scrollbar{size, autoHide}}
 
 or {"present": False} when uQ isn't there, the file doesn't parse, or a colour is missing or not
 #rrggbb / #rrggbbaa. To follow changes live, watch theme_dirs(path) (the theme/ folder and its
@@ -20,7 +20,7 @@ import os
 import re
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 COLORS = ("bg", "surface", "surface_alt", "overlay", "text", "text_muted",
           "accent", "accent_text", "border", "success", "warning", "error")
@@ -88,6 +88,7 @@ def parse(text):
     ui, fonts, icons = (t.get(k) if isinstance(t.get(k), dict) else {} for k in ("ui", "fonts", "icons"))
     motion = t.get("motion") if isinstance(t.get("motion"), dict) else {}
     reduce = motion.get("reduce") is True
+    scrollbar = t.get("scrollbar") if isinstance(t.get("scrollbar"), dict) else {}
 
     def ms(key, default):
         return 0 if reduce else _num(motion, key, default, 1000)
@@ -108,6 +109,7 @@ def parse(text):
         "iconTheme": _text(icons, "theme"),
         "motion": {"fast": ms("fast", 100), "base": ms("base", 140), "slow": ms("slow", 220), "reduce": reduce},
         "highlightChanged": t.get("highlight_changed") is not False,
+        "scrollbar": {"size": max(2, _num(scrollbar, "size", 4, 24)), "autoHide": scrollbar.get("auto_hide") is True},
     }
 
 
