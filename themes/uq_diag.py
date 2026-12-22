@@ -1,4 +1,4 @@
-# uq-diag 1.1.0
+# uq-diag 1.1.2
 """uQ's log format and crash records for a Python app. Vendor this file unchanged (see uQ's
 native/uq-diag/README.md); it needs only the standard library.
 
@@ -36,7 +36,7 @@ from types import TracebackType
 from typing import Any
 
 # The version of this file; check-uq-native.sh compares it with the one a repo pins.
-VERSION = "1.1.0"
+VERSION = "1.1.2"
 
 _CODE = re.compile(r"\[([A-Z][A-Z0-9]{0,11}-[0-9]{3})\]")
 _WORDS = {3: "ERROR", 4: "WARN", 6: "INFO", 7: "DEBUG"}
@@ -103,17 +103,23 @@ def crash_dir(env: dict[str, str] | None = None) -> Path:
     """$XDG_STATE_HOME/uq/crashes (only an absolute one counts), else ~/.local/state/uq/crashes."""
     get = (os.environ if env is None else env).get
     state = get("XDG_STATE_HOME") or ""
-    base = Path(state) if os.path.isabs(state) else Path(get("HOME") or "/tmp") / ".local/state"
+    home = Path(get("HOME") or os.path.expanduser("~"))
+    base = Path(state) if os.path.isabs(state) else home / ".local/state"
     return base / "uq" / "crashes"
+
+
+def _private(path: str, flags: int) -> int:
+    return os.open(path, flags, 0o600)
 
 
 def save_crash(record: dict[str, Any], folder: Path | None = None) -> Path:
     """Write crash.json (through a temporary file, so uQ never reads half of one)."""
     name = f"{record['program']}-{record['time']}-{record['pid']}"
     target = (folder or crash_dir()) / name
-    target.mkdir(parents=True, exist_ok=True)
+    # Only for their owner: a message or a path may say more than others should read.
+    target.mkdir(mode=0o700, parents=True, exist_ok=True)
     tmp = target / ".crash.json.tmp"
-    with open(tmp, "w", encoding="utf-8", errors="replace") as out:
+    with open(tmp, "w", encoding="utf-8", errors="replace", opener=_private) as out:
         json.dump(record, out, indent=2)
         out.flush()
         os.fsync(out.fileno())
@@ -209,7 +215,8 @@ def _watch_faults(program: str, version: str) -> None:
         folder.mkdir(parents=True, exist_ok=True)
         _collect_faults(program, folder)
         path = folder / f".{program}-{os.getpid()}.fault"
-        _fault_file = open(path, "w", encoding="utf-8")  # noqa: SIM115 - open until the end
+        # Open until the end.
+        _fault_file = open(path, "w", encoding="utf-8", opener=_private)  # noqa: SIM115
         _fault_file.write(version + "\n")
         _fault_file.flush()
         faulthandler.enable(_fault_file)

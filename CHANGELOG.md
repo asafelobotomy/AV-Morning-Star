@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Problems have a code, and uQ knows them: Settings › Problems says what a failed download, an unreadable link or a browser sign-in means and what to do, and `uqctl report --app av-morning-star` makes a report to share. The log never names the video or its address.
 - If the app crashes or hits an unexpected error, it leaves a crash record that uQ lists with a report to copy.
 
+### Changed
+
+- Every problem this app can report has a way out in uQ's Settings › Problems (uQ 0.3.110): a button that fixes it, a page to open or a command to copy. A crash record can be read only by you.
+
 ## [0.9.2] - 2026-12-21
 
 ### Changed

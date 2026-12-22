@@ -10,6 +10,7 @@ severity = "warn"
 title = "AV Morning Star can't tell when it is already open"
 means = "It couldn't listen for a second start, so opening it again gives a second window instead of bringing the first one forward."
 fix = "Close every AV Morning Star window and open it again. If it keeps happening, check that $XDG_RUNTIME_DIR belongs to you and isn't full."
+command = "sudo chown -R \"$USER\": \"$XDG_RUNTIME_DIR\""
 
 [[code]]
 id = "AVMS-002"
@@ -17,6 +18,8 @@ severity = "warn"
 title = "A browser's sign-in couldn't be read"
 means = "You allowed AV Morning Star to use a browser's sign-in, but that browser's cookies couldn't be read, so videos that need an account may not download."
 fix = "Close that browser and try again, or choose another browser that is signed in."
+run = ["uqctl", "launch", "com.github.asafelobotomy.avmorningstar"]
+button = "Open it"
 
 [[code]]
 id = "AVMS-003"
@@ -24,6 +27,7 @@ severity = "warn"
 title = "A link couldn't be read"
 means = "The site didn't give AV Morning Star the videos behind a link. The message says why: the page may need an account, be blocked in your country, or have changed."
 fix = "Check that the link opens in a browser. If it does, update yt-dlp (sites change often and it follows them) and try again."
+command = "sudo pacman -S --needed yt-dlp"
 
 [[code]]
 id = "AVMS-004"
@@ -31,6 +35,7 @@ severity = "warn"
 title = "A download failed"
 means = "A video or its sound couldn't be downloaded or converted. The other downloads in the list carried on."
 fix = "Try it again. If it fails the same way, update yt-dlp, and check that the output folder has room."
+command = "sudo pacman -S --needed yt-dlp"
 
 [[code]]
 id = "AVMS-005"
