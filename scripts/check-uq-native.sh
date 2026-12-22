@@ -293,7 +293,7 @@ check_codes() {
     [ -r "$list" ] || { fail "cannot read $list"; return; }
     prefix=$(grep -m1 -oE '^id *= *"[A-Z0-9]+-' "$list" | sed -E 's/.*"//; s/-$//')
     [ -n "$prefix" ] || { fail "no codes in $list"; return; }
-    used=$(grep -rhoE "\[$prefix-[0-9]{3}\]" --exclude='uq_diag.*' --exclude='uq_problem.rs' --exclude='uqdiag.*' --exclude='uq-diag.js' "$@" | tr -d '[]' | sort -u)
+    used=$(grep -rhIoE "\[$prefix-[0-9]{3}\]" --exclude='uq_diag.*' --exclude='uq_problem.rs' --exclude='uqdiag.*' --exclude='uq-diag.js' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=target "$@" | tr -d '[]' | sort -u)
     read_list() {
         awk -v want="$1" '
             /^\[\[code\]\]/ { if (id != "") emit(); id = ""; retired = 0; next }
