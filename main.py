@@ -4,6 +4,7 @@ AV Morning Star - Media Downloader
 A PyQt6 application for downloading videos and audio from URLs
 """
 
+import logging
 import os
 import sys
 import traceback
@@ -41,6 +42,7 @@ from app_mixins import (  # noqa: E402
     VideosListMixin,
     WindowLifecycleMixin,
 )
+from themes import uq_diag  # noqa: E402
 from themes.uq_wheel import guard_widgets  # noqa: E402
 
 
@@ -115,6 +117,8 @@ def main():
         return
     os.environ['RESOURCE_NAME'] = 'av-morning-star'
     sys.excepthook = _excepthook
+    # uQ's log lines and crash records; an uncaught error is recorded, then _excepthook shows it.
+    uq_diag.init('av-morning-star', APP_VERSION, logging.WARNING)
 
     app = QApplication(sys.argv)
     # The mouse wheel only scrolls: it never changes a combo box, number box, slider or tab the

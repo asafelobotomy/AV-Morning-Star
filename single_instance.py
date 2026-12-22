@@ -9,7 +9,10 @@ this user can reach. Without that directory every start gets its own window,
 as before.
 """
 
+import logging
 import os
+
+logger = logging.getLogger(__name__)
 
 SOCKET_NAME = "av-morning-star.socket"
 
@@ -48,8 +51,8 @@ def listen(path, on_show, parent=None):
     if not server.listen(path):
         QLocalServer.removeServer(path)
         if not server.listen(path):
-            print(f"av-morning-star: can't listen on {path} ({server.errorString()}); "
-                  "a second start will open a second window")
+            logger.warning("[AVMS-001] can't listen on %s (%s); a second start will open a second window",
+                           path, server.errorString())
             return None
 
     def accept():

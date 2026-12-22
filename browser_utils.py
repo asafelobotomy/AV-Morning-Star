@@ -123,9 +123,9 @@ def get_browsers_with_youtube_cookies():
             if auth_cookies:
                 browsers_with_youtube.append(browser)
         except PermissionError as exc:
-            logger.warning("Cannot read %s cookie store (permission denied): %s", browser, exc)
+            logger.warning("[AVMS-002] can't read %s's cookies (permission denied): %s", browser, exc)
         except OSError as exc:
-            logger.warning("Cannot read %s cookie store: %s", browser, exc)
+            logger.warning("[AVMS-002] can't read %s's cookies: %s", browser, exc)
         except Exception as exc:  # noqa: BLE001 — yt-dlp raises miscellaneous internal errors
             logger.debug("Skipping %s during YouTube cookie check: %s", browser, exc)
 

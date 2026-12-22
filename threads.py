@@ -1,5 +1,6 @@
 """Background worker threads for metadata fetching and downloads."""
 
+import logging
 import os
 from pathlib import Path
 
@@ -9,11 +10,14 @@ from PyQt6.QtCore import QThread, pyqtSignal
 from background_priority import lower_this_thread
 from browser_utils import get_browsers_with_youtube_cookies
 from extractors import get_extractor
+from extractors.extract_errors import private_reason
 from extractors.ffmpeg_filters import FILTER_PASS_KEY
 from ffmpeg_progress import FfmpegProgress
 from filter_pass import make_postprocessor
 from hauler_track import HaulerTrack, RemovedInHauler, follow
 from lyrics import embed_lyrics, fetch_lyrics, is_music_track, save_lrc_file
+
+logger = logging.getLogger(__name__)
 
 
 class URLScraperThread(QThread):
@@ -47,6 +51,7 @@ class URLScraperThread(QThread):
 
         except Exception as e:
             if not self.isInterruptionRequested():
+                logger.warning("[AVMS-003] couldn't read a link: %s", private_reason(e))
                 self.error.emit(f"Error scraping URL: {str(e)}")
 
 
@@ -309,10 +314,10 @@ class DownloadThread(QThread):
                         self.progress.emit('Fetching lyrics...', 100)
                         try:
                             self._handle_lyrics(url, info, filepath)
-                        except Exception:  # noqa: BLE001 — lyrics are best-effort
+                        except Exception as e:  # noqa: BLE001 — lyrics are best-effort
                             # The audio file is already complete; a lyrics
                             # failure must not count the download as failed.
-                            pass
+                            logger.warning("[AVMS-005] couldn't add lyrics: %s", private_reason(e))
 
                 successful += 1
 
@@ -325,6 +330,7 @@ class DownloadThread(QThread):
                     break
                 if self._hauler is not None:
                     self._hauler.report('failed', error=str(e)[:300], force=True)
+                logger.warning("[AVMS-004] a download failed: %s", private_reason(e))
                 failed += 1
                 failed_urls.append((url, str(e)))
                 self.progress.emit(f'Failed {idx}/{len(self.urls)}, continuing...', 0)
