@@ -133,33 +133,11 @@ QProgressBar::chunk {
     border-radius: 3px;
 }
 
-/* ── Scroll areas / scroll bars ── */
+/* ── Scroll areas (bars: scroll_bars.py) ── */
 QScrollArea {
     background-color: #f0f0f0;
     border: 1px solid #bdbdbd;
 }
-QScrollBar:vertical {
-    background: #e0e0e0;
-    width: 10px;
-    border-radius: 5px;
-}
-QScrollBar::handle:vertical {
-    background: #9e9e9e;
-    border-radius: 5px;
-    min-height: 20px;
-}
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
-QScrollBar:horizontal {
-    background: #e0e0e0;
-    height: 10px;
-    border-radius: 5px;
-}
-QScrollBar::handle:horizontal {
-    background: #9e9e9e;
-    border-radius: 5px;
-    min-width: 20px;
-}
-QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
 
 /* ── Labels ── */
 QLabel {

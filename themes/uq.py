@@ -63,6 +63,7 @@ def build_theme(tokens: dict):
         "notice_bg": c["surface"],
         "notice_border": c["warning"],
         "scroll_bg": c["bg"],
+        "scroll_ink": _mix(c["surface"], c["text"], 0.45),
     }
     fonts = tokens.get("fonts") or {}
     return {"vars": v, "stylesheet": qss, "variant": variant,
@@ -72,6 +73,12 @@ def build_theme(tokens: dict):
 def highlight_changed() -> bool:
     """uQ's "Highlight changed settings" switch; on when uQ is absent."""
     return _kit.load(tokens_path()).get("highlightChanged") is not False
+
+
+def scroll_bars() -> dict:
+    """uQ's scroll bar settings, ``{"size": px, "hide": bool}``; thin and always there without uQ."""
+    bar = _kit.load(tokens_path()).get("scrollbar") or {}
+    return {"size": int(bar.get("size", 4)), "hide": bar.get("autoHide") is True}
 
 
 def uq_theme():
