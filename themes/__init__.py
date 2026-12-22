@@ -9,7 +9,7 @@ Each theme is a dict with two keys:
 
 from .dark import DARK
 from .light import LIGHT
-from .uq import tokens_path, uq_theme
+from .uq import highlight_changed, tokens_path, uq_theme
 
 THEMES = {"dark": DARK, "light": LIGHT}
 DEFAULT_THEME = "uq"
@@ -21,4 +21,5 @@ def resolve_theme(name):
         return uq_theme() or DARK
     return THEMES.get(name, DARK)
 
-__all__ = ["DARK", "LIGHT", "THEMES", "DEFAULT_THEME", "resolve_theme", "tokens_path"]
+__all__ = ["DARK", "LIGHT", "THEMES", "DEFAULT_THEME", "resolve_theme", "tokens_path",
+           "highlight_changed"]

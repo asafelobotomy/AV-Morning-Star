@@ -9,9 +9,11 @@ from PyQt6.QtWidgets import (
     QLabel,
     QPushButton,
     QVBoxLayout,
+    QWidget,
 )
 
 from constants import (
+    DEFAULT_BROWSER_PREFERENCE,
     BTN_CANCEL,
     BTN_SAVE,
     GROUP_AUTHENTICATION,
@@ -20,6 +22,16 @@ from constants import (
     PREFERENCES_WINDOW_TITLE,
 )
 from settings import save_browser_preference
+from themes import DARK, highlight_changed
+
+# The Authentication choices, in the order the combo box lists them.
+BROWSERS = ('auto', 'none', 'firefox', 'chrome', 'brave', 'edge', 'chromium', 'opera', 'vivaldi')
+
+
+def _tint(colour):
+    """A #rrggbb colour at 13%, as uQ Settings tints a changed row."""
+    red, green, blue = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({red}, {green}, {blue}, 33)"
 
 
 class PreferencesDialog(QDialog):
@@ -51,7 +63,16 @@ class PreferencesDialog(QDialog):
         main_desc.setWordWrap(True)
         auth_layout.addWidget(main_desc)
 
-        browser_layout = QHBoxLayout()
+        # Tinted while it isn't at its default, with a button that puts the default back.
+        self.browser_row = QWidget()
+        self.browser_row.setObjectName("setting_row")
+        accent = getattr(parent, "_active_theme", DARK)["vars"]["accent"]
+        self.browser_row.setStyleSheet(
+            f'#setting_row[changed="true"] {{ background-color: {_tint(accent)};'
+            f' border-left: 3px solid {accent}; border-radius: 4px; }}'
+            '#setting_row QLabel { background: transparent; }'
+        )
+        browser_layout = QHBoxLayout(self.browser_row)
         browser_layout.addWidget(QLabel("Authentication:"))
 
         self.browser_combo = QComboBox()
@@ -70,9 +91,14 @@ class PreferencesDialog(QDialog):
             "Auto mode tries without cookies first and asks before reading browser cookies"
         )
         browser_layout.addWidget(self.browser_combo)
+        self.default_btn = QPushButton("Back to Auto")
+        self.default_btn.setToolTip("Changed from the default (Auto)")
+        default = BROWSERS.index(DEFAULT_BROWSER_PREFERENCE)
+        self.default_btn.clicked.connect(lambda: self.browser_combo.setCurrentIndex(default))
+        browser_layout.addWidget(self.default_btn)
         browser_layout.addStretch()
 
-        auth_layout.addLayout(browser_layout)
+        auth_layout.addWidget(self.browser_row)
 
         instructions = QLabel(
             "<b>Important:</b> Make sure you're logged into YouTube in the selected browser before downloading."
@@ -102,30 +128,23 @@ class PreferencesDialog(QDialog):
 
         if parent:
             current_browser = getattr(parent, 'browser_preference', 'auto')
-            browser_map = {
-                'auto': 0,
-                'none': 1,
-                'firefox': 2,
-                'chrome': 3,
-                'brave': 4,
-                'edge': 5,
-                'chromium': 6,
-                'opera': 7,
-                'vivaldi': 8,
-            }
-            self.browser_combo.setCurrentIndex(browser_map.get(current_browser, 0))
+            if current_browser in BROWSERS:
+                self.browser_combo.setCurrentIndex(BROWSERS.index(current_browser))
+        self.browser_combo.currentIndexChanged.connect(self.mark_changed)
+        self.mark_changed()
+
+    def mark_changed(self, *_args):
+        """Tint the row while its choice isn't the default (uQ can switch this off)."""
+        changed = (BROWSERS[self.browser_combo.currentIndex()] != DEFAULT_BROWSER_PREFERENCE
+                   and highlight_changed())
+        self.default_btn.setVisible(changed)
+        self.browser_row.setProperty("changed", "true" if changed else "false")
+        self.browser_row.style().polish(self.browser_row)
 
     def save_preferences(self):
         """Save preferences and close dialog."""
         if self.parent_app:
-            browser_text = self.browser_combo.currentText()
-            if "Auto" in browser_text:
-                preference = 'auto'
-            elif "None" in browser_text:
-                preference = 'none'
-            else:
-                preference = browser_text.lower()
-
+            preference = BROWSERS[self.browser_combo.currentIndex()]
             self.parent_app.browser_preference = preference
             save_browser_preference(preference)
         self.close()
