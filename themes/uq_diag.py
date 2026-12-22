@@ -48,11 +48,13 @@ _recorded: set[tuple[str, str]] = set()
 
 
 def is_journal() -> bool:
-    """Whether stderr is systemd's journal stream."""
+    """Whether stderr is the journal stream JOURNAL_STREAM names ("device:inode"). A program whose
+    stderr another one reads inherits the variable too, but not the stream: it writes for people."""
     try:
-        return "JOURNAL_STREAM" in os.environ and not sys.stderr.isatty()
-    except (AttributeError, ValueError):  # no stderr, or a closed one
+        stderr = os.fstat(2)
+    except OSError:  # a closed one
         return False
+    return os.environ.get("JOURNAL_STREAM") == f"{stderr.st_dev}:{stderr.st_ino}"
 
 
 def code_in(message: str) -> str:
