@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from extractors.extract_errors import format_extract_error
+from extractors.extract_errors import format_extract_error, private_reason
 
 
 def _msg(error_text):
@@ -111,3 +111,20 @@ class TestFallthrough(unittest.TestCase):
     def test_fallthrough_includes_preferences_hint(self):
         msg = _msg("completely unknown error")
         self.assertIn("Preferences", msg)
+
+
+class PrivateReasonTest(unittest.TestCase):
+    """The log says what went wrong, never with which video."""
+
+    def test_the_video_and_its_address_are_left_out(self):
+        said = Exception("\x1b[0;31mERROR:\x1b[0m [youtube] dQw4w9WgXcQ: Gone. See https://a.example/w?v=1 now\nmore")
+        self.assertEqual(private_reason(said), "ERROR: [youtube] Gone. See (link) now")
+
+    def test_the_sites_own_words_are_used(self):
+        try:
+            raise format_extract_error("boom") from ValueError("[generic] x1: HTTP Error 404: Not Found")
+        except Exception as e:  # noqa: BLE001
+            self.assertEqual(private_reason(e), "[generic] HTTP Error 404: Not Found")
+
+    def test_an_empty_error_gives_its_kind(self):
+        self.assertEqual(private_reason(TimeoutError()), "TimeoutError")

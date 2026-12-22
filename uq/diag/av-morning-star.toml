@@ -1,0 +1,40 @@
+# AV Morning Star's problem codes for uQ (`uqctl log`, `uqctl explain`, Settings › Problems).
+# Installed as /usr/share/uq/diag/av-morning-star.toml. A code never changes meaning: set
+# `retired = true` on one nothing logs any more, and give a new problem the next number.
+app = "AV Morning Star"
+identifiers = ["av-morning-star"]
+
+[[code]]
+id = "AVMS-001"
+severity = "warn"
+title = "AV Morning Star can't tell when it is already open"
+means = "It couldn't listen for a second start, so opening it again gives a second window instead of bringing the first one forward."
+fix = "Close every AV Morning Star window and open it again. If it keeps happening, check that $XDG_RUNTIME_DIR belongs to you and isn't full."
+
+[[code]]
+id = "AVMS-002"
+severity = "warn"
+title = "A browser's sign-in couldn't be read"
+means = "You allowed AV Morning Star to use a browser's sign-in, but that browser's cookies couldn't be read, so videos that need an account may not download."
+fix = "Close that browser and try again, or choose another browser that is signed in."
+
+[[code]]
+id = "AVMS-003"
+severity = "warn"
+title = "A link couldn't be read"
+means = "The site didn't give AV Morning Star the videos behind a link. The message says why: the page may need an account, be blocked in your country, or have changed."
+fix = "Check that the link opens in a browser. If it does, update yt-dlp (sites change often and it follows them) and try again."
+
+[[code]]
+id = "AVMS-004"
+severity = "warn"
+title = "A download failed"
+means = "A video or its sound couldn't be downloaded or converted. The other downloads in the list carried on."
+fix = "Try it again. If it fails the same way, update yt-dlp, and check that the output folder has room."
+
+[[code]]
+id = "AVMS-005"
+severity = "warn"
+title = "Lyrics couldn't be added"
+means = "The song downloaded, but looking up its lyrics or saving them into the file failed."
+fix = "Nothing to do for the song itself. To try the lyrics again, download it once more later."

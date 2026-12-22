@@ -23,3 +23,9 @@ files = ["scripts/aur-files.sh"]
 [uq-speed]
 version = "1.0.0"
 files = ["scripts/check-uq-speed.py"]
+
+[uq-diag]
+version = "1.1.0"
+files = ["themes/uq_diag.py"]
+codes = "uq/diag/av-morning-star.toml"
+sources = ["."]
