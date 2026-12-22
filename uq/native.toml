@@ -5,7 +5,7 @@ version = "1.3.0"
 files = ["themes/uq_theme.py"]
 
 [uq-loc]
-version = "1.0.0"
+version = "1.0.1"
 files = ["scripts/check-loc.sh"]
 
 [uq-wheel]
@@ -19,6 +19,10 @@ files = ["themes/uq_copy.py"]
 [uq-aur]
 version = "1.0.0"
 files = ["scripts/aur-files.sh"]
+
+[uq-speed]
+version = "1.0.0"
+files = ["scripts/check-uq-speed.py"]
 
 [uq-diag]
 version = "1.1.2"

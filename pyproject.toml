@@ -6,8 +6,8 @@ requires-python = ">=3.11"
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-# uQ's uq-theme, vendored unchanged (uq/native.toml; scripts/check-uq-native.sh)
-extend-exclude = ["themes/uq_theme.py", "themes/uq_wheel.py", "themes/uq_copy.py", "themes/uq_diag.py"]
+# uQ's kits, vendored unchanged (uq/native.toml; scripts/check-uq-native.sh)
+extend-exclude = ["themes/uq_theme.py", "themes/uq_wheel.py", "themes/uq_copy.py", "themes/uq_diag.py", "scripts/check-uq-speed.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
