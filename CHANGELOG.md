@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-22
+
 ### Added
 
 - Problems have a code, and uQ knows them: Settings › Problems says what a failed download, an unreadable link or a browser sign-in means and what to do, and `uqctl report --app av-morning-star` makes a report to share. The log never names the video or its address.
 - If the app crashes or hits an unexpected error, it leaves a crash record that uQ lists with a report to copy.
+- **A changed setting stands out.** In Preferences, the Authentication row is tinted while it isn't at its default (Auto), with a button that puts it back. On uQ, its Highlight changed settings switch turns this off.
 
 ## [0.9.2] - 2026-12-21
 
