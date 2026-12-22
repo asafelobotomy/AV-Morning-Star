@@ -69,6 +69,11 @@ def build_theme(tokens: dict):
             "font_family": fonts.get("ui"), "font_size": fonts.get("size")}
 
 
+def highlight_changed() -> bool:
+    """uQ's "Highlight changed settings" switch; on when uQ is absent."""
+    return _kit.load(tokens_path()).get("highlightChanged") is not False
+
+
 def uq_theme():
     """Current uQ theme, or None when tokens.json is missing or invalid."""
     t = _kit.load(tokens_path())
