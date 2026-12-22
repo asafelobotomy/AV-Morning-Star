@@ -57,6 +57,7 @@ SH
     "$pkgdir/usr/share/metainfo/com.github.asafelobotomy.avmorningstar.appdata.xml"
   # Not square, so not a hicolor theme icon.
   install -Dm644 av-morning-star.png "$pkgdir/usr/share/pixmaps/av-morning-star.png"
+  install -Dm644 uq/diag/av-morning-star.toml "$pkgdir/usr/share/uq/diag/av-morning-star.toml"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
 }

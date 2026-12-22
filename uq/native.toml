@@ -19,3 +19,9 @@ files = ["themes/uq_copy.py"]
 [uq-aur]
 version = "1.0.0"
 files = ["scripts/aur-files.sh"]
+
+[uq-diag]
+version = "1.1.0"
+files = ["themes/uq_diag.py"]
+codes = "uq/diag/av-morning-star.toml"
+sources = ["."]

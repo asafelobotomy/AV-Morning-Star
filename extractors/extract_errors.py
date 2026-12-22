@@ -1,5 +1,21 @@
 """User-facing yt-dlp metadata extraction error messages."""
 
+import re
+
+from .ffmpeg_filters import strip_ansi_codes
+
+_ADDRESS = re.compile(r'https?://\S+')
+# yt-dlp's "ERROR: [youtube] dQw4w9WgXcQ: Video unavailable": the site stays, the video's id goes.
+_WHICH = re.compile(r'(\[[\w:.+-]+\]) [^\s:]+: ')
+
+
+def private_reason(error):
+    """The first line of an error for the log, without which video it was about."""
+    # What the site said, when the message shown to people was written from it.
+    lines = strip_ansi_codes(str(error.__cause__ or error)).strip().splitlines()
+    first = _ADDRESS.sub('(link)', lines[0] if lines else '')
+    return _WHICH.sub(r'\1 ', first)[:300] or type(error).__name__
+
 
 def format_extract_error(error_msg):
     lower = error_msg.lower()
