@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-26
+
+### Changed
+
+- The files that build and check AV Morning Star are updated. Nothing changes in how it looks or works.
+
 ## [0.10.2] - 2026-12-22
 
 ### Changed
