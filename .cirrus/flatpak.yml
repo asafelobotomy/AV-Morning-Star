@@ -3,14 +3,20 @@
 # step is privileged: it runs only if the server's owner adds this repository to BUILD_PRIVILEGED
 # in helper.env; read docs/BUILDS.md before doing that. Builds on pushes to main, or by hand.
 #
-# Left out: attaching the bundle to a GitHub release. The bundle is kept with the build instead.
+# For a tag v* the server adds the bundle to the tag's GitHub release when the build passes
+# (it needs Copies to GitHub turned on for this repository).
 timeout: 45m
 cache: true
+tags:
+  - v*
 branches:
   - main
 artifacts:
   - av-morning-star.flatpak
   - shots
+release:
+  files:
+    - av-morning-star.flatpak
 steps:
   - name: flatpak
     image: ubuntu:24.04

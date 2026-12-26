@@ -1,0 +1,45 @@
+# The AppImage, for a CirrusUX server that keeps this repository (CirrusUX docs/BUILDS.md).
+# Written from .github/workflows/appimage.yml: built and launched on every push to main, and
+# for a tag v* the server adds it to the tag's GitHub release when the build passes (it needs
+# Copies to GitHub turned on for this repository, and BUILD_ROOT=yes).
+#
+# To check before relying on it:
+#  - test: the commands that made the release with `gh` are gone, since the server publishes what is kept; anything else they did (a tag, a pull request, release notes) is gone with them
+tags:
+  - v*
+branches:
+  - main
+timeout: 45m
+artifacts:
+  - dist
+  - shots
+release:
+  files:
+    - dist/*.AppImage
+steps:
+  - name: build
+    image: archlinux:latest
+    root: true
+    env:
+      APPIMAGE: av-morning-star-x86_64.AppImage
+    commands:
+      - packaging/appimage/build.sh
+  - name: test
+    image: ubuntu:24.04
+    root: true
+    env:
+      APPIMAGE: av-morning-star-x86_64.AppImage
+    commands:
+      - |
+        # The AppImage the build step made; a container has no FUSE, so it unpacks itself to run
+        cp dist/*.AppImage . && export APPIMAGE_EXTRACT_AND_RUN=1
+      - |
+        # Install the test tools
+        apt-get update -qq
+        apt-get install -y -qq xvfb xdotool x11-apps imagemagick dbus-x11
+      - |
+        # Launch it
+        chmod +x "$APPIMAGE"
+        ./"$APPIMAGE" --version
+        dbus-run-session -- packaging/flatpak/smoke.sh "./$APPIMAGE" shots
+      - mkdir -p dist && cp -r "$APPIMAGE" dist/
