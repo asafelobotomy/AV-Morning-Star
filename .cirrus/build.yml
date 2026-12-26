@@ -1,0 +1,48 @@
+# Checks for a CirrusUX server that keeps this repository (CirrusUX docs/BUILDS.md).
+# Written from .github/workflows/ci.yml: each job there is a step here, run one
+# after another. Steps marked root install packages, so the server needs BUILD_ROOT=yes.
+timeout: 30m
+git: true
+steps:
+  - name: test-3.11
+    image: python:3.11
+    root: true
+    commands:
+      - apt-get update -q && apt-get install -y -q --no-install-recommends ffmpeg
+      - |
+        # Install dependencies
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pip-audit ruff
+      - ruff check .
+      - python scripts/check_loc.py --warn 200 --fail 400
+      - scripts/check-uq-native.sh
+      - scripts/check-loc.sh
+      - python -m unittest discover -s tests -p "test_*.py" -v
+      - |
+        # Opens fast, rests, quits
+        apt-get install -y -q --no-install-recommends xvfb dbus libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 \
+          libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+        python3 scripts/check-uq-speed.py -- python main.py
+      - pip-audit -r requirements.txt
+  - name: test-3.12
+    image: python:3.12
+    root: true
+    commands:
+      - apt-get update -q && apt-get install -y -q --no-install-recommends ffmpeg
+      - |
+        # Install dependencies
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pip-audit ruff
+      - ruff check .
+      - python scripts/check_loc.py --warn 200 --fail 400
+      - scripts/check-uq-native.sh
+      - scripts/check-loc.sh
+      - python -m unittest discover -s tests -p "test_*.py" -v
+      - |
+        # Opens fast, rests, quits
+        apt-get install -y -q --no-install-recommends xvfb dbus libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 \
+          libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+        python3 scripts/check-uq-speed.py -- python main.py
+      - pip-audit -r requirements.txt
